@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomletter — Send a Bouquet</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.svg">
+<meta name="application-name" content="Bloomletter">
+<meta name="apple-mobile-web-app-title" content="Bloomletter">
+<meta name="description" content="Build a bouquet, write a note, send it as a card. Bloomletter is a digital florist.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomletter">
+<meta property="og:title" content="A bouquet for you">
+<meta property="og:description" content="A bouquet was made for you. Open the card to see it.">
+<meta property="og:image" content="/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloomletter — Send a bouquet across any distance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A bouquet for you · Bloomletter">
+<meta name="twitter:description" content="Someone sent you a bouquet. Open the card.">
+<meta name="twitter:image" content="/og-default.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Sacramento&family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&family=Great+Vibes&family=Italianno&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Persistent home link, visible on every studio page. Fixed top-left. -->
+<a href="../" class="studio-home-link" aria-label="Back to Bloomletter home">
+  <span class="studio-home-arr">←</span>
+  <span class="studio-home-mark">Home</span>
+</a>
+
+<!-- ══ PAGE 1: PICK (entry point — landing lives in index.html) ═══ -->
+<div id="page-pick" class="page active">
+
+  <header class="header">
+    <div class="header-mark">Est. Today · A Digital Florist</div>
+    <h1>Bloom<span class="amp">&amp;</span>letter</h1>
+    <p class="header-sub">Choose a holder and your flowers, then send them with a note.</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="build">Build Your Own</button>
+    <button class="tab" data-tab="pretied">Pre-Tied Bouquets</button>
+  </nav>
+
+  <!-- Build tab -->
+  <div id="tab-build" class="tab-content">
+    <div class="pick-layout">
+      <div class="pick-col vases-col">
+        <div class="col-head"><span class="step-num">i</span><h2>Choose a vase</h2></div>
+        <div id="vase-picker-pick"></div>
+      </div>
+      <div class="pick-col stems-col">
+        <div class="col-head"><span class="step-num">ii</span><h2>Gather your stems</h2></div>
+        <div class="role-filter" id="role-filter"></div>
+        <div class="stem-scroll">
+          <div id="stem-sections"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-tied tab -->
+  <div id="tab-pretied" class="tab-content hide">
+    <p class="pretied-intro">A library of bouquets, already arranged. Choose one, write a note, and send it on.</p>
+    <div class="pretied-grid" id="pretied-grid"></div>
+  </div>
+
+  <!-- Sticky bottom bar -->
+  <div class="pick-bar">
+    <div class="pick-bar-left">
+      <span id="pick-count">0 / 15 stems</span>
+      <button class="btn-ghost small" id="clear-btn">Clear all</button>
+      <button class="btn-ghost small" id="surprise-btn" title="Auto-pick a tasteful bouquet">✦ Surprise me</button>
+    </div>
+    <button class="btn-primary" id="btn-arrange" disabled>Arrange Bouquet →</button>
+  </div>
+
+</div>
+
+
+<!-- ══ PAGE 2: ARRANGE ══════════════════════════════════════════ -->
+<div id="page-arrange" class="page">
+
+  <div class="step-bar">
+    <button class="step-back" id="btn-back-pick">← Change flowers</button>
+    <div class="step-info">
+      <div class="step-label">Step 2 · Arrange</div>
+    </div>
+    <button class="btn-primary" id="btn-to-message">Add a Note →</button>
+  </div>
+
+  <div class="arrange-layout">
+    <div class="bouquet-card">
+      <div class="card-eyebrow">Your Bouquet</div>
+      <div class="bouquet-stage" id="bouquet-stage"></div>
+      <div class="stem-readout" id="stem-readout"></div>
+    </div>
+    <div class="arrange-side">
+      <div class="ctrl-section">
+        <div class="ctrl-label">Arrangement style</div>
+        <div id="style-btns"></div>
+      </div>
+      <div class="ctrl-section" style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-ghost" id="shuffle-btn"  style="flex:1 1 120px" aria-label="Shuffle to a random arrangement style"><span aria-hidden="true">↻</span> Shuffle style</button>
+        <button class="btn-ghost" id="shuffle-pos-btn" style="flex:1 1 120px" aria-label="Shuffle which flower sits where"><span aria-hidden="true">✦</span> Shuffle order</button>
+        <button class="btn-ghost" id="reset-pos-btn" title="Reset bouquet position" aria-label="Recenter the bouquet"><span aria-hidden="true">↺</span> Recenter</button>
+      </div>
+      <div class="ctrl-section" style="margin-top:24px">
+        <div class="ctrl-label">Stem lengths</div>
+        <div id="length-controls"></div>
+      </div>
+      <div class="ctrl-section" style="margin-top:24px">
+        <div class="ctrl-label">Layer order <span style="font-family:'Cormorant Garamond',serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink-soft);opacity:0.7"> · top of list is on top</span></div>
+        <div id="layer-controls"></div>
+      </div>
+      <div class="ctrl-section" style="margin-top:24px">
+        <div class="ctrl-label">Vase fit</div>
+        <div id="vase-sliders"></div>
+      </div>
+      <div class="ctrl-section" style="margin-top:20px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-soft);text-align:center">
+        Drag the bouquet to reposition it.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══ PAGE 3: MESSAGE ══════════════════════════════════════════ -->
+<div id="page-message" class="page">
+
+  <div class="step-bar">
+    <button class="step-back" id="btn-back-arrange">← Edit bouquet</button>
+    <div class="step-info">
+      <div class="step-label">Step 3 · Write a Note</div>
+    </div>
+    <button class="btn-primary" id="btn-share-from-msg" disabled>Share Bouquet →</button>
+  </div>
+
+  <div class="message-layout">
+
+    <div class="msg-preview">
+      <div class="bouquet-stage small" id="bouquet-thumb"></div>
+    </div>
+
+    <div class="msg-panel">
+      <div class="msg-head">
+        <div class="msg-eyebrow">A Handwritten Note</div>
+        <h2>Send it with love</h2>
+      </div>
+      <div class="msg-form">
+        <div class="field">
+          <label for="recipient">To</label>
+          <input type="text" id="recipient" placeholder="Their name" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="sender">From</label>
+          <input type="text" id="sender" placeholder="Your name" maxlength="40">
+        </div>
+        <div class="field full">
+          <label for="msg-text">Message</label>
+          <textarea id="msg-text" placeholder="Dear you, I picked these because…" maxlength="500"></textarea>
+        </div>
+        <div class="field full">
+          <label>Your handwriting</label>
+          <div class="font-pick" id="font-pick"></div>
+        </div>
+      </div>
+      <div class="msg-actions">
+        <button class="btn-ghost" id="btn-preview-card" disabled>Preview Card</button>
+        <button class="btn-primary" id="btn-share-from-msg-2" disabled>Share Bouquet →</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ══ PAGE 4: PREVIEW (how the recipient sees it) ══════════════ -->
+<div id="page-preview" class="page">
+
+  <div class="step-bar">
+    <button class="step-back" id="btn-back-message">← Edit note</button>
+    <div class="step-info">
+      <div class="step-label">Preview · How they'll see it</div>
+    </div>
+    <button class="btn-primary" id="btn-share-final">Share Bouquet →</button>
+  </div>
+
+  <div class="card-preview-wrap">
+    <article class="card-paper">
+
+      <div class="card-postal">
+        <div class="card-stamp">
+          <div class="card-stamp-inner">
+            <span class="stamp-mark">B</span>
+            <span class="stamp-cost">No. 1</span>
+          </div>
+        </div>
+        <div class="card-postmark">
+          <span class="postmark-ring"></span>
+          <span class="postmark-text">A NOTE · TODAY · BY HAND</span>
+        </div>
+      </div>
+
+      <h2 class="card-greeting">Dear&nbsp;<span id="prev-to">you</span>,</h2>
+
+      <div class="card-bouquet" id="card-bouquet"></div>
+
+      <p class="card-message" id="prev-msg">Your note will appear here.</p>
+
+      <div class="card-signoff">
+        <span class="card-rule"></span>
+        <span class="card-from">— with love, <span id="prev-from">someone</span></span>
+      </div>
+
+      <div class="card-footer">
+        <span class="card-mark">Bloom<i>&amp;</i>letter</span>
+        <span class="card-mark-sub">A digital florist · No flowers harmed</span>
+      </div>
+
+    </article>
+
+    <div class="recipient-cta">
+      <p class="recipient-cta-text">Want to send one too?</p>
+      <a class="btn-primary" href="../">Send your own bouquet →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ SHARE MODAL ══════════════════════════════════════════════ -->
+<div class="share-modal hide" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+  <div class="share-backdrop" id="share-backdrop"></div>
+  <div class="share-panel">
+    <button class="share-close" id="share-close" aria-label="Close">×</button>
+    <div class="share-eyebrow">Ready to send</div>
+    <h3 class="share-title" id="share-modal-title">Your bouquet is ready</h3>
+    <p class="share-sub" id="share-sub">Share this link — they'll see the bouquet and your note.</p>
+
+    <div class="share-link-row">
+      <input type="text" id="share-link-input" readonly>
+      <button class="btn-primary share-copy-btn" id="share-copy-btn">Copy</button>
+    </div>
+
+    <div class="share-quick">
+      <a class="share-quick-btn" id="share-via-email">✉  Email</a>
+      <a class="share-quick-btn" id="share-via-sms">💬  Message</a>
+      <button class="share-quick-btn" id="share-via-native">↗  More…</button>
+    </div>
+
+    <p class="share-library-status" id="share-library-status">✦ Adding to the Library…</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

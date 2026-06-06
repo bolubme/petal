@@ -1,0 +1,10 @@
+{
+  "wrapper-182": { "name": "Pink Tulip",    "tieX": 0.5, "tieY": 0.177, "openingWidth": 0.70 },
+  "wrapper-183": { "name": "Coral Ribbon",  "tieX": 0.5, "tieY": 0.223, "openingWidth": 0.60 },
+  "wrapper-184": { "name": "Lavender Wrap", "tieX": 0.5, "tieY": 0.231, "openingWidth": 0.85 },
+  "wrapper-185": { "name": "Twine Tie",     "tieX": 0.5, "tieY": 0.278, "openingWidth": 0.50 },
+  "wrapper-186": { "name": "Coral Cone",    "tieX": 0.5, "tieY": 0.118, "openingWidth": 0.75 },
+  "wrapper-187": { "name": "Pink Bow",      "tieX": 0.5, "tieY": 0.278, "openingWidth": 0.55 },
+  "wrapper-188": { "name": "Twine Bow",     "tieX": 0.5, "tieY": 0.143, "openingWidth": 0.52 },
+  "wrapper-189": { "name": "Pink V-Wrap",   "tieX": 0.5, "tieY": 0.229, "openingWidth": 0.70 }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomletter — Privacy</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.svg">
+<meta name="application-name" content="Bloomletter">
+<meta name="apple-mobile-web-app-title" content="Bloomletter">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --cream:#f4ede2; --paper:#fcf8ef; --ink:#2a2520; --ink-soft:#5a4f44; --rust:#a04a2a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--cream); color:var(--ink); font-family:'Cormorant Garamond',serif; line-height:1.65; padding:60px 24px 100px; }
+  .page { max-width:680px; margin:0 auto; }
+  .eyebrow { font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.4em; text-transform:uppercase; color:var(--rust); margin-bottom:10px; }
+  h1 { font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:clamp(40px,5vw,56px); color:var(--ink); margin-bottom:8px; }
+  .sub { font-style:italic; font-size:18px; color:var(--ink-soft); margin-bottom:36px; }
+  h2 { font-family:'Fraunces',serif; font-style:italic; font-weight:400; font-size:24px; color:var(--ink); margin-top:32px; margin-bottom:10px; }
+  p { font-size:18px; color:var(--ink); margin-bottom:14px; }
+  a { color:var(--rust); }
+  .back { display:inline-block; margin-top:40px; font-family:'Inter',sans-serif; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--ink-soft); text-decoration:none; border-bottom:1px dashed currentColor; padding-bottom:2px; }
+  .back:hover { color:var(--rust); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="eyebrow">Bloomletter · Privacy</div>
+  <h1>Privacy</h1>
+  <p class="sub">Last updated: <span id="d"></span>.</p>
+
+  <h2>What we collect</h2>
+  <p>Bloomletter is a static web app. We don't have a database, user accounts, or login. The bouquets and notes you make stay on your device.</p>
+
+  <h2>How share links work</h2>
+  <p>When you click Share, the entire bouquet (the flowers you picked, the note, your name and the recipient's name) is encoded into the URL itself — after the <code>#</code>. We never see it. Anyone with the link can open it.</p>
+  <p>If you'd rather not include a name, leave the To/From fields blank — the card will still render.</p>
+
+  <h2>External services</h2>
+  <p>We load fonts from Google Fonts. Google may log the request as part of serving the font. We don't use analytics, ads, or cookies.</p>
+
+  <h2>Artwork</h2>
+  <p>The flower illustrations and pre-tied bouquets shown in Bloomletter are <em>not</em> our original artwork — they were sourced from <a href="https://www.vecteezy.com/" target="_blank" rel="noopener">Vecteezy</a> and <a href="https://favpng.com/" target="_blank" rel="noopener">FAVPNG</a>. All credit to the original illustrators. See the <a href="terms.html">Terms</a> for full attribution.</p>
+
+  <h2>Contact</h2>
+  <p>Bloomletter is built and maintained by <strong>Bolu Bme</strong>. Questions, takedown requests, or feedback — email <a href="mailto:bolubme@gmail.com">bolubme@gmail.com</a>.</p>
+
+  <a class="back" href="/">← Back to Bloomletter</a>
+</div>
+<script>document.getElementById('d').textContent = new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});</script>
+</body>
+</html>

@@ -1,0 +1,1832 @@
+{
+  "stem-1": {
+    "role": "focal",
+    "name": "Cartoon Lily",
+    "type": "lily",
+    "color": "pink",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-1.svg",
+    "ext": "svg"
+  },
+  "stem-2": {
+    "role": "focal",
+    "name": "Cartoon Daisy",
+    "type": "daisy",
+    "color": "yellow",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-2.svg",
+    "ext": "svg"
+  },
+  "stem-3": {
+    "role": "focal",
+    "name": "Cartoon Rose",
+    "type": "rose",
+    "color": "red",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-3.svg",
+    "ext": "svg"
+  },
+  "stem-4": {
+    "role": "focal",
+    "name": "Cartoon Tulip",
+    "type": "tulip",
+    "color": "red",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-4.svg",
+    "ext": "svg"
+  },
+  "stem-5": {
+    "role": "focal",
+    "name": "Cartoon Bud",
+    "type": "bud",
+    "color": "pink",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-5.svg",
+    "ext": "svg"
+  },
+  "stem-6": {
+    "role": "focal",
+    "name": "Cartoon Sunflower",
+    "type": "sunflower",
+    "color": "yellow",
+    "style": "cartoon",
+    "set": 1,
+    "file": "stems/stem-6.svg",
+    "ext": "svg"
+  },
+  "stem-7": {
+    "role": "focal",
+    "name": "Line-art Flower 7",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-7.svg",
+    "ext": "svg"
+  },
+  "stem-8": {
+    "role": "focal",
+    "name": "Line-art Flower 8",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-8.svg",
+    "ext": "svg"
+  },
+  "stem-9": {
+    "role": "focal",
+    "name": "Line-art Flower 9",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-9.svg",
+    "ext": "svg"
+  },
+  "stem-10": {
+    "role": "focal",
+    "name": "Line-art Flower 10",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-10.svg",
+    "ext": "svg"
+  },
+  "stem-11": {
+    "role": "focal",
+    "name": "Line-art Flower 11",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-11.svg",
+    "ext": "svg"
+  },
+  "stem-12": {
+    "role": "focal",
+    "name": "Line-art Flower 12",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-12.svg",
+    "ext": "svg"
+  },
+  "stem-13": {
+    "role": "focal",
+    "name": "Line-art Flower 13",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-13.svg",
+    "ext": "svg"
+  },
+  "stem-14": {
+    "role": "focal",
+    "name": "Line-art Flower 14",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-14.svg",
+    "ext": "svg"
+  },
+  "stem-15": {
+    "role": "focal",
+    "name": "Line-art Flower 15",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-15.svg",
+    "ext": "svg"
+  },
+  "stem-16": {
+    "role": "focal",
+    "name": "Line-art Flower 16",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-16.svg",
+    "ext": "svg"
+  },
+  "stem-17": {
+    "role": "focal",
+    "name": "Line-art Flower 17",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-17.svg",
+    "ext": "svg"
+  },
+  "stem-18": {
+    "role": "focal",
+    "name": "Line-art Flower 18",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-18.svg",
+    "ext": "svg"
+  },
+  "stem-19": {
+    "role": "focal",
+    "name": "Line-art Flower 19",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-19.svg",
+    "ext": "svg"
+  },
+  "stem-20": {
+    "role": "focal",
+    "name": "Line-art Flower 20",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-20.svg",
+    "ext": "svg"
+  },
+  "stem-21": {
+    "role": "focal",
+    "name": "Line-art Flower 21",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-21.svg",
+    "ext": "svg"
+  },
+  "stem-22": {
+    "role": "focal",
+    "name": "Line-art Flower 22",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-22.svg",
+    "ext": "svg"
+  },
+  "stem-23": {
+    "role": "focal",
+    "name": "Line-art Flower 23",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-23.svg",
+    "ext": "svg"
+  },
+  "stem-24": {
+    "role": "focal",
+    "name": "Line-art Flower 24",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-24.svg",
+    "ext": "svg"
+  },
+  "stem-25": {
+    "role": "focal",
+    "name": "Line-art Flower 25",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-25.svg",
+    "ext": "svg"
+  },
+  "stem-26": {
+    "role": "focal",
+    "name": "Line-art Flower 26",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-26.svg",
+    "ext": "svg"
+  },
+  "stem-27": {
+    "role": "focal",
+    "name": "Line-art Flower 27",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-27.svg",
+    "ext": "svg"
+  },
+  "stem-28": {
+    "role": "focal",
+    "name": "Line-art Flower 28",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-28.svg",
+    "ext": "svg"
+  },
+  "stem-29": {
+    "role": "focal",
+    "name": "Line-art Flower 29",
+    "type": "flower",
+    "color": "black-and-white",
+    "style": "line-art",
+    "set": 2,
+    "file": "stems/stem-29.svg",
+    "ext": "svg"
+  },
+  "stem-30": {
+    "role": "accent",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-30.svg",
+    "ext": "svg"
+  },
+  "stem-31": {
+    "role": "accent",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-31.svg",
+    "ext": "svg"
+  },
+  "stem-32": {
+    "role": "accent",
+    "name": "Doodle Wreath",
+    "type": "wreath",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-32.svg",
+    "ext": "svg"
+  },
+  "stem-33": {
+    "role": "accent",
+    "name": "Doodle Heart",
+    "type": "heart",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-33.svg",
+    "ext": "svg"
+  },
+  "stem-34": {
+    "role": "accent",
+    "name": "Doodle Butterfly",
+    "type": "butterfly",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-34.svg",
+    "ext": "svg"
+  },
+  "stem-35": {
+    "role": "accent",
+    "name": "Doodle Butterfly",
+    "type": "butterfly",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-35.svg",
+    "ext": "svg"
+  },
+  "stem-36": {
+    "role": "accent",
+    "name": "Doodle Feather",
+    "type": "feather",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-36.svg",
+    "ext": "svg"
+  },
+  "stem-37": {
+    "role": "filler",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-37.svg",
+    "ext": "svg"
+  },
+  "stem-38": {
+    "role": "filler",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-38.svg",
+    "ext": "svg"
+  },
+  "stem-39": {
+    "role": "filler",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-39.svg",
+    "ext": "svg"
+  },
+  "stem-40": {
+    "role": "filler",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-40.svg",
+    "ext": "svg"
+  },
+  "stem-41": {
+    "role": "filler",
+    "name": "Doodle Branch",
+    "type": "branch",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 3,
+    "file": "stems/stem-41.svg",
+    "ext": "svg"
+  },
+  "stem-42": {
+    "role": "focal",
+    "name": "Yellow Rose",
+    "type": "rose",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-42.svg",
+    "ext": "svg"
+  },
+  "stem-43": {
+    "role": "focal",
+    "name": "Orange Tulip",
+    "type": "tulip",
+    "color": "orange",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-43.svg",
+    "ext": "svg"
+  },
+  "stem-44": {
+    "role": "focal",
+    "name": "Coral Bouquet",
+    "type": "mixed",
+    "color": "orange",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-44.svg",
+    "ext": "svg"
+  },
+  "stem-45": {
+    "role": "focal",
+    "name": "Peony Cluster",
+    "type": "peony",
+    "color": "pink",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-45.svg",
+    "ext": "svg"
+  },
+  "stem-46": {
+    "role": "focal",
+    "name": "Soft Rose",
+    "type": "rose",
+    "color": "pink",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-46.svg",
+    "ext": "svg"
+  },
+  "stem-47": {
+    "role": "focal",
+    "name": "Soft Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 4,
+    "file": "stems/stem-47.svg",
+    "ext": "svg"
+  },
+  "stem-48": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-48.svg",
+    "ext": "svg"
+  },
+  "stem-49": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-49.svg",
+    "ext": "svg"
+  },
+  "stem-50": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-50.svg",
+    "ext": "svg"
+  },
+  "stem-51": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-51.svg",
+    "ext": "svg"
+  },
+  "stem-52": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-52.svg",
+    "ext": "svg"
+  },
+  "stem-53": {
+    "role": "filler",
+    "name": "Mimosa Branch",
+    "type": "mimosa",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 5,
+    "file": "stems/stem-53.svg",
+    "ext": "svg"
+  },
+  "stem-54": {
+    "role": "focal",
+    "name": "Iris",
+    "type": "iris",
+    "color": "purple",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-54.svg",
+    "ext": "svg"
+  },
+  "stem-55": {
+    "role": "focal",
+    "name": "Crocus",
+    "type": "crocus",
+    "color": "purple",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-55.svg",
+    "ext": "svg"
+  },
+  "stem-56": {
+    "role": "focal",
+    "name": "Hyacinth",
+    "type": "hyacinth",
+    "color": "blue",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-56.svg",
+    "ext": "svg"
+  },
+  "stem-57": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-57.svg",
+    "ext": "svg"
+  },
+  "stem-58": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-58.svg",
+    "ext": "svg"
+  },
+  "stem-59": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-59.svg",
+    "ext": "svg"
+  },
+  "stem-60": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-60.svg",
+    "ext": "svg"
+  },
+  "stem-61": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-61.svg",
+    "ext": "svg"
+  },
+  "stem-62": {
+    "role": "focal",
+    "name": "Spring Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 6,
+    "file": "stems/stem-62.svg",
+    "ext": "svg"
+  },
+  "stem-63": {
+    "role": "focal",
+    "name": "Red Daisy",
+    "type": "daisy",
+    "color": "red",
+    "style": "painterly",
+    "set": 7,
+    "file": "stems/stem-63.svg",
+    "ext": "svg"
+  },
+  "stem-64": {
+    "role": "focal",
+    "name": "Geranium",
+    "type": "geranium",
+    "color": "pink",
+    "style": "painterly",
+    "set": 7,
+    "file": "stems/stem-64.svg",
+    "ext": "svg"
+  },
+  "stem-65": {
+    "role": "focal",
+    "name": "Buttercup",
+    "type": "buttercup",
+    "color": "yellow",
+    "style": "painterly",
+    "set": 7,
+    "file": "stems/stem-65.svg",
+    "ext": "svg"
+  },
+  "stem-66": {
+    "role": "focal",
+    "name": "Primrose",
+    "type": "primrose",
+    "color": "mixed",
+    "style": "painterly",
+    "set": 7,
+    "file": "stems/stem-66.svg",
+    "ext": "svg"
+  },
+  "stem-67": {
+    "role": "greenery",
+    "name": "Grass Tuft",
+    "type": "grass",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-67.svg",
+    "ext": "svg"
+  },
+  "stem-68": {
+    "role": "greenery",
+    "name": "Grass Tuft",
+    "type": "grass",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-68.svg",
+    "ext": "svg"
+  },
+  "stem-69": {
+    "role": "greenery",
+    "name": "Fern",
+    "type": "fern",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-69.svg",
+    "ext": "svg"
+  },
+  "stem-70": {
+    "role": "greenery",
+    "name": "Fern",
+    "type": "fern",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-70.svg",
+    "ext": "svg"
+  },
+  "stem-71": {
+    "role": "greenery",
+    "name": "Eucalyptus",
+    "type": "eucalyptus",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-71.svg",
+    "ext": "svg"
+  },
+  "stem-72": {
+    "role": "greenery",
+    "name": "Eucalyptus",
+    "type": "eucalyptus",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-72.svg",
+    "ext": "svg"
+  },
+  "stem-73": {
+    "role": "greenery",
+    "name": "Agave",
+    "type": "agave",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-73.svg",
+    "ext": "svg"
+  },
+  "stem-74": {
+    "role": "greenery",
+    "name": "Leaf Sprig",
+    "type": "leaf",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-74.svg",
+    "ext": "svg"
+  },
+  "stem-75": {
+    "role": "greenery",
+    "name": "Leaf Sprig",
+    "type": "leaf",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-75.svg",
+    "ext": "svg"
+  },
+  "stem-76": {
+    "role": "greenery",
+    "name": "Leaf Sprig",
+    "type": "leaf",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-76.svg",
+    "ext": "svg"
+  },
+  "stem-77": {
+    "role": "greenery",
+    "name": "Grass Sprig",
+    "type": "grass",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-77.svg",
+    "ext": "svg"
+  },
+  "stem-78": {
+    "role": "greenery",
+    "name": "Branch",
+    "type": "branch",
+    "color": "green",
+    "style": "doodle",
+    "set": 8,
+    "file": "stems/stem-78.svg",
+    "ext": "svg"
+  },
+  "stem-79": {
+    "role": "focal",
+    "name": "Cyclamen",
+    "type": "cyclamen",
+    "color": "pink",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-79.svg",
+    "ext": "svg"
+  },
+  "stem-80": {
+    "role": "focal",
+    "name": "Marigold",
+    "type": "marigold",
+    "color": "orange",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-80.svg",
+    "ext": "svg"
+  },
+  "stem-81": {
+    "role": "focal",
+    "name": "Torch Lily",
+    "type": "torch-lily",
+    "color": "orange",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-81.svg",
+    "ext": "svg"
+  },
+  "stem-82": {
+    "role": "focal",
+    "name": "Orchid",
+    "type": "orchid",
+    "color": "purple",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-82.svg",
+    "ext": "svg"
+  },
+  "stem-83": {
+    "role": "focal",
+    "name": "Lotus",
+    "type": "lotus",
+    "color": "pink",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-83.svg",
+    "ext": "svg"
+  },
+  "stem-84": {
+    "role": "focal",
+    "name": "Daffodil",
+    "type": "daffodil",
+    "color": "yellow",
+    "style": "illustrated",
+    "set": 9,
+    "file": "stems/stem-84.svg",
+    "ext": "svg"
+  },
+  "stem-85": {
+    "role": "focal",
+    "name": "Yellow Tulip",
+    "type": "tulip",
+    "color": "yellow",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-85.svg",
+    "ext": "svg"
+  },
+  "stem-86": {
+    "role": "focal",
+    "name": "Pink Tulip",
+    "type": "tulip",
+    "color": "pink",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-86.svg",
+    "ext": "svg"
+  },
+  "stem-87": {
+    "role": "focal",
+    "name": "Hibiscus",
+    "type": "hibiscus",
+    "color": "pink",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-87.svg",
+    "ext": "svg"
+  },
+  "stem-88": {
+    "role": "focal",
+    "name": "Daisy",
+    "type": "daisy",
+    "color": "white",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-88.svg",
+    "ext": "svg"
+  },
+  "stem-89": {
+    "role": "focal",
+    "name": "Poppy",
+    "type": "poppy",
+    "color": "red",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-89.svg",
+    "ext": "svg"
+  },
+  "stem-90": {
+    "role": "focal",
+    "name": "Rose",
+    "type": "rose",
+    "color": "red",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-90.svg",
+    "ext": "svg"
+  },
+  "stem-91": {
+    "role": "focal",
+    "name": "Doodle Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-91.svg",
+    "ext": "svg"
+  },
+  "stem-92": {
+    "role": "focal",
+    "name": "Doodle Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-92.svg",
+    "ext": "svg"
+  },
+  "stem-93": {
+    "role": "focal",
+    "name": "Doodle Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-93.svg",
+    "ext": "svg"
+  },
+  "stem-94": {
+    "role": "focal",
+    "name": "Doodle Flower",
+    "type": "flower",
+    "color": "mixed",
+    "style": "doodle",
+    "set": 10,
+    "file": "stems/stem-94.svg",
+    "ext": "svg"
+  },
+  "stem-95": {
+    "role": "focal",
+    "name": "Daffodil",
+    "type": "daffodil",
+    "color": "yellow",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-95.svg",
+    "ext": "svg"
+  },
+  "stem-96": {
+    "role": "focal",
+    "name": "Tulip",
+    "type": "tulip",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-96.svg",
+    "ext": "svg"
+  },
+  "stem-97": {
+    "role": "focal",
+    "name": "Carnation",
+    "type": "carnation",
+    "color": "pink",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-97.svg",
+    "ext": "svg"
+  },
+  "stem-98": {
+    "role": "focal",
+    "name": "Orchid",
+    "type": "orchid",
+    "color": "purple",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-98.svg",
+    "ext": "svg"
+  },
+  "stem-99": {
+    "role": "focal",
+    "name": "Daisy",
+    "type": "daisy",
+    "color": "white",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-99.svg",
+    "ext": "svg"
+  },
+  "stem-100": {
+    "role": "focal",
+    "name": "Rose",
+    "type": "rose",
+    "color": "red",
+    "style": "realistic",
+    "set": 11,
+    "file": "stems/stem-100.svg",
+    "ext": "svg"
+  },
+  "stem-101": {
+    "role": "focal",
+    "name": "Illustrated Flower 101",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-101.svg",
+    "ext": "svg"
+  },
+  "stem-102": {
+    "role": "focal",
+    "name": "Illustrated Flower 102",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-102.svg",
+    "ext": "svg"
+  },
+  "stem-103": {
+    "role": "focal",
+    "name": "Illustrated Flower 103",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-103.svg",
+    "ext": "svg"
+  },
+  "stem-104": {
+    "role": "focal",
+    "name": "Illustrated Flower 104",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-104.svg",
+    "ext": "svg"
+  },
+  "stem-105": {
+    "role": "focal",
+    "name": "Illustrated Flower 105",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-105.svg",
+    "ext": "svg"
+  },
+  "stem-106": {
+    "role": "focal",
+    "name": "Illustrated Flower 106",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-106.svg",
+    "ext": "svg"
+  },
+  "stem-107": {
+    "role": "focal",
+    "name": "Illustrated Flower 107",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-107.svg",
+    "ext": "svg"
+  },
+  "stem-108": {
+    "role": "focal",
+    "name": "Illustrated Flower 108",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-108.svg",
+    "ext": "svg"
+  },
+  "stem-109": {
+    "role": "focal",
+    "name": "Illustrated Flower 109",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-109.svg",
+    "ext": "svg"
+  },
+  "stem-110": {
+    "role": "focal",
+    "name": "Illustrated Flower 110",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-110.svg",
+    "ext": "svg"
+  },
+  "stem-111": {
+    "role": "focal",
+    "name": "Illustrated Flower 111",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-111.svg",
+    "ext": "svg"
+  },
+  "stem-112": {
+    "role": "focal",
+    "name": "Illustrated Flower 112",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-112.svg",
+    "ext": "svg"
+  },
+  "stem-113": {
+    "role": "focal",
+    "name": "Illustrated Flower 113",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-113.svg",
+    "ext": "svg"
+  },
+  "stem-114": {
+    "role": "focal",
+    "name": "Illustrated Flower 114",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-114.svg",
+    "ext": "svg"
+  },
+  "stem-115": {
+    "role": "focal",
+    "name": "Illustrated Flower 115",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 12,
+    "file": "stems/stem-115.svg",
+    "ext": "svg"
+  },
+  "stem-116": {
+    "role": "focal",
+    "name": "Illustrated Flower 116",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-116.svg",
+    "ext": "svg"
+  },
+  "stem-117": {
+    "role": "focal",
+    "name": "Illustrated Flower 117",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-117.svg",
+    "ext": "svg"
+  },
+  "stem-118": {
+    "role": "focal",
+    "name": "Illustrated Flower 118",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-118.svg",
+    "ext": "svg"
+  },
+  "stem-119": {
+    "role": "focal",
+    "name": "Illustrated Flower 119",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-119.svg",
+    "ext": "svg"
+  },
+  "stem-120": {
+    "role": "focal",
+    "name": "Illustrated Flower 120",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-120.svg",
+    "ext": "svg"
+  },
+  "stem-121": {
+    "role": "focal",
+    "name": "Illustrated Flower 121",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-121.svg",
+    "ext": "svg"
+  },
+  "stem-122": {
+    "role": "focal",
+    "name": "Illustrated Flower 122",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-122.svg",
+    "ext": "svg"
+  },
+  "stem-123": {
+    "role": "focal",
+    "name": "Illustrated Flower 123",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-123.svg",
+    "ext": "svg"
+  },
+  "stem-124": {
+    "role": "focal",
+    "name": "Illustrated Flower 124",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-124.svg",
+    "ext": "svg"
+  },
+  "stem-125": {
+    "role": "focal",
+    "name": "Illustrated Flower 125",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-125.svg",
+    "ext": "svg"
+  },
+  "stem-126": {
+    "role": "focal",
+    "name": "Illustrated Flower 126",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-126.svg",
+    "ext": "svg"
+  },
+  "stem-127": {
+    "role": "focal",
+    "name": "Illustrated Flower 127",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-127.svg",
+    "ext": "svg"
+  },
+  "stem-128": {
+    "role": "focal",
+    "name": "Illustrated Flower 128",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-128.svg",
+    "ext": "svg"
+  },
+  "stem-129": {
+    "role": "focal",
+    "name": "Illustrated Flower 129",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-129.svg",
+    "ext": "svg"
+  },
+  "stem-130": {
+    "role": "focal",
+    "name": "Illustrated Flower 130",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-130.svg",
+    "ext": "svg"
+  },
+  "stem-131": {
+    "role": "focal",
+    "name": "Illustrated Flower 131",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-131.svg",
+    "ext": "svg"
+  },
+  "stem-132": {
+    "role": "focal",
+    "name": "Illustrated Flower 132",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-132.svg",
+    "ext": "svg"
+  },
+  "stem-133": {
+    "role": "focal",
+    "name": "Illustrated Flower 133",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-133.svg",
+    "ext": "svg"
+  },
+  "stem-134": {
+    "role": "focal",
+    "name": "Illustrated Flower 134",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-134.svg",
+    "ext": "svg"
+  },
+  "stem-135": {
+    "role": "focal",
+    "name": "Illustrated Flower 135",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-135.svg",
+    "ext": "svg"
+  },
+  "stem-136": {
+    "role": "focal",
+    "name": "Illustrated Flower 136",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-136.svg",
+    "ext": "svg"
+  },
+  "stem-137": {
+    "role": "focal",
+    "name": "Illustrated Flower 137",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-137.svg",
+    "ext": "svg"
+  },
+  "stem-138": {
+    "role": "focal",
+    "name": "Illustrated Flower 138",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-138.svg",
+    "ext": "svg"
+  },
+  "stem-139": {
+    "role": "focal",
+    "name": "Illustrated Flower 139",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-139.svg",
+    "ext": "svg"
+  },
+  "stem-140": {
+    "role": "focal",
+    "name": "Illustrated Flower 140",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-140.svg",
+    "ext": "svg"
+  },
+  "stem-141": {
+    "role": "focal",
+    "name": "Illustrated Flower 141",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-141.svg",
+    "ext": "svg"
+  },
+  "stem-142": {
+    "role": "focal",
+    "name": "Illustrated Flower 142",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 13,
+    "file": "stems/stem-142.svg",
+    "ext": "svg"
+  },
+  "stem-143": {
+    "role": "focal",
+    "name": "Realistic Flower 143",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-143.svg",
+    "ext": "svg"
+  },
+  "stem-144": {
+    "role": "focal",
+    "name": "Realistic Flower 144",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-144.svg",
+    "ext": "svg"
+  },
+  "stem-145": {
+    "role": "focal",
+    "name": "Realistic Flower 145",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-145.svg",
+    "ext": "svg"
+  },
+  "stem-146": {
+    "role": "focal",
+    "name": "Realistic Flower 146",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-146.svg",
+    "ext": "svg"
+  },
+  "stem-147": {
+    "role": "focal",
+    "name": "Realistic Flower 147",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-147.svg",
+    "ext": "svg"
+  },
+  "stem-148": {
+    "role": "focal",
+    "name": "Realistic Flower 148",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-148.svg",
+    "ext": "svg"
+  },
+  "stem-149": {
+    "role": "focal",
+    "name": "Realistic Flower 149",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-149.svg",
+    "ext": "svg"
+  },
+  "stem-150": {
+    "role": "focal",
+    "name": "Realistic Flower 150",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-150.svg",
+    "ext": "svg"
+  },
+  "stem-151": {
+    "role": "focal",
+    "name": "Realistic Flower 151",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-151.svg",
+    "ext": "svg"
+  },
+  "stem-152": {
+    "role": "focal",
+    "name": "Realistic Flower 152",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-152.svg",
+    "ext": "svg"
+  },
+  "stem-153": {
+    "role": "focal",
+    "name": "Realistic Flower 153",
+    "type": "flower",
+    "color": "mixed",
+    "style": "realistic",
+    "set": 14,
+    "file": "stems/stem-153.svg",
+    "ext": "svg"
+  },
+  "stem-154": {
+    "role": "accent",
+    "name": "Butterfly",
+    "type": "butterfly",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-154.svg",
+    "ext": "svg"
+  },
+  "stem-155": {
+    "role": "focal",
+    "name": "Illustrated Flower 155",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-155.svg",
+    "ext": "svg"
+  },
+  "stem-156": {
+    "role": "focal",
+    "name": "Illustrated Flower 156",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-156.svg",
+    "ext": "svg"
+  },
+  "stem-157": {
+    "role": "focal",
+    "name": "Illustrated Flower 157",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-157.svg",
+    "ext": "svg"
+  },
+  "stem-158": {
+    "role": "focal",
+    "name": "Illustrated Flower 158",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-158.svg",
+    "ext": "svg"
+  },
+  "stem-159": {
+    "role": "focal",
+    "name": "Illustrated Flower 159",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-159.svg",
+    "ext": "svg"
+  },
+  "stem-160": {
+    "role": "accent",
+    "name": "Butterfly",
+    "type": "butterfly",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-160.svg",
+    "ext": "svg"
+  },
+  "stem-161": {
+    "role": "focal",
+    "name": "Illustrated Flower 161",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-161.svg",
+    "ext": "svg"
+  },
+  "stem-162": {
+    "role": "focal",
+    "name": "Illustrated Flower 162",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-162.svg",
+    "ext": "svg"
+  },
+  "stem-163": {
+    "role": "focal",
+    "name": "Illustrated Flower 163",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-163.svg",
+    "ext": "svg"
+  },
+  "stem-164": {
+    "role": "focal",
+    "name": "Illustrated Flower 164",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-164.svg",
+    "ext": "svg"
+  },
+  "stem-165": {
+    "role": "focal",
+    "name": "Illustrated Flower 165",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-165.svg",
+    "ext": "svg"
+  },
+  "stem-166": {
+    "role": "focal",
+    "name": "Illustrated Flower 166",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-166.svg",
+    "ext": "svg"
+  },
+  "stem-167": {
+    "role": "focal",
+    "name": "Illustrated Flower 167",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-167.svg",
+    "ext": "svg"
+  },
+  "stem-168": {
+    "role": "focal",
+    "name": "Illustrated Flower 168",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-168.svg",
+    "ext": "svg"
+  },
+  "stem-169": {
+    "role": "focal",
+    "name": "Illustrated Flower 169",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-169.svg",
+    "ext": "svg"
+  },
+  "stem-170": {
+    "role": "focal",
+    "name": "Illustrated Flower 170",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-170.svg",
+    "ext": "svg"
+  },
+  "stem-171": {
+    "role": "accent",
+    "name": "Butterfly",
+    "type": "butterfly",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-171.svg",
+    "ext": "svg"
+  },
+  "stem-172": {
+    "role": "focal",
+    "name": "Illustrated Flower 172",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-172.svg",
+    "ext": "svg"
+  },
+  "stem-173": {
+    "role": "focal",
+    "name": "Illustrated Flower 173",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 15,
+    "file": "stems/stem-173.svg",
+    "ext": "svg"
+  },
+  "stem-174": {
+    "role": "focal",
+    "name": "Illustrated Flower 174",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-174.png",
+    "ext": "png"
+  },
+  "stem-175": {
+    "role": "focal",
+    "name": "Illustrated Flower 175",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-175.png",
+    "ext": "png"
+  },
+  "stem-176": {
+    "role": "focal",
+    "name": "Illustrated Flower 176",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-176.png",
+    "ext": "png"
+  },
+  "stem-177": {
+    "role": "focal",
+    "name": "Illustrated Flower 177",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-177.png",
+    "ext": "png"
+  },
+  "stem-178": {
+    "role": "focal",
+    "name": "Illustrated Flower 178",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-178.png",
+    "ext": "png"
+  },
+  "stem-179": {
+    "role": "focal",
+    "name": "Illustrated Flower 179",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-179.png",
+    "ext": "png"
+  },
+  "stem-180": {
+    "role": "focal",
+    "name": "Illustrated Flower 180",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-180.png",
+    "ext": "png"
+  },
+  "stem-181": {
+    "role": "focal",
+    "name": "Illustrated Flower 181",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 16,
+    "file": "stems/stem-181.png",
+    "ext": "png"
+  },
+  "stem-200": {
+    "role": "focal",
+    "name": "Illustrated Flower 200",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 99,
+    "file": "stems/stem-200.svg",
+    "ext": "svg"
+  },
+  "stem-201": {
+    "role": "focal",
+    "name": "Illustrated Flower 201",
+    "type": "flower",
+    "color": "mixed",
+    "style": "illustrated",
+    "set": 99,
+    "file": "stems/stem-201.svg",
+    "ext": "svg"
+  }
+}

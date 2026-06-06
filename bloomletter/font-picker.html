@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomletter — Card Font Picker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Homemade+Apple&family=Sacramento&family=Patrick+Hand&family=Indie+Flower&family=Kalam:wght@300;400;700&family=Shadows+Into+Light&family=Allison&family=Pacifico&family=Italianno&family=Great+Vibes&family=Tangerine:wght@400;700&family=Marck+Script&family=Cookie&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=Fraunces:ital,wght@0,400;1,400&family=Reenie+Beanie&family=Just+Another+Hand&family=Pinyon+Script&family=Mrs+Saint+Delafield&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede2;
+    --paper: #fcf8ef;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --rust: #a04a2a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(160, 74, 42, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(90, 107, 58, 0.05) 0%, transparent 50%);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1.5;
+    padding: 40px 20px 80px;
+  }
+
+  .header {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .back-link {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px dashed currentColor;
+    padding-bottom: 2px;
+  }
+  .back-link:hover { color: var(--rust); }
+
+  .grid {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 22px;
+  }
+
+  .font-card {
+    background: var(--paper);
+    border: 1px solid rgba(42,37,32,0.15);
+    border-radius: 2px;
+    padding: 26px 26px 24px;
+    box-shadow: 0 8px 24px rgba(60,40,20,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .font-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(60,40,20,0.12);
+  }
+  .font-card.current {
+    border-color: var(--rust);
+    box-shadow: inset 0 0 0 1px var(--rust), 0 8px 24px rgba(160,74,42,0.18);
+  }
+
+  .font-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(42,37,32,0.18);
+  }
+  .font-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .font-meta {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .font-card.current .font-name::after {
+    content: ' · in use';
+    color: var(--rust);
+  }
+
+  /* The actual card preview — three lines: greeting, message, signature */
+  .preview-greeting {
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .preview-greeting .name { color: var(--rust); }
+  .preview-message {
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .preview-signoff {
+    text-align: right;
+    color: var(--ink);
+  }
+  .preview-signoff .name { color: var(--rust); }
+  .preview-signoff .rule {
+    display: inline-block;
+    width: 60px; height: 1px;
+    background: rgba(42,37,32,0.25);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  /* ── Per-font sizing so each renders at a comparable visual weight ── */
+  .f-caveat .preview-greeting { font: 500 36px/1.1 'Caveat', cursive; }
+  .f-caveat .preview-message  { font: 400 22px/1.45 'Caveat', cursive; }
+  .f-caveat .preview-signoff  { font: 500 22px/1.4 'Caveat', cursive; }
+
+  .f-dancing .preview-greeting { font: 600 32px/1.2 'Dancing Script', cursive; }
+  .f-dancing .preview-message  { font: 400 20px/1.5 'Dancing Script', cursive; }
+  .f-dancing .preview-signoff  { font: 500 20px/1.4 'Dancing Script', cursive; }
+
+  .f-homemade .preview-greeting { font: 400 28px/1.2 'Homemade Apple', cursive; }
+  .f-homemade .preview-message  { font: 400 17px/1.6 'Homemade Apple', cursive; }
+  .f-homemade .preview-signoff  { font: 400 17px/1.5 'Homemade Apple', cursive; }
+
+  .f-sacramento .preview-greeting { font: 400 36px/1.1 'Sacramento', cursive; }
+  .f-sacramento .preview-message  { font: 400 22px/1.4 'Sacramento', cursive; }
+  .f-sacramento .preview-signoff  { font: 400 22px/1.4 'Sacramento', cursive; }
+
+  .f-patrick .preview-greeting { font: 400 28px/1.2 'Patrick Hand', cursive; }
+  .f-patrick .preview-message  { font: 400 19px/1.5 'Patrick Hand', cursive; }
+  .f-patrick .preview-signoff  { font: 400 19px/1.4 'Patrick Hand', cursive; }
+
+  .f-indie .preview-greeting { font: 400 30px/1.2 'Indie Flower', cursive; }
+  .f-indie .preview-message  { font: 400 19px/1.5 'Indie Flower', cursive; }
+  .f-indie .preview-signoff  { font: 400 19px/1.4 'Indie Flower', cursive; }
+
+  .f-kalam .preview-greeting { font: 700 28px/1.2 'Kalam', cursive; }
+  .f-kalam .preview-message  { font: 400 17px/1.6 'Kalam', cursive; }
+  .f-kalam .preview-signoff  { font: 400 17px/1.5 'Kalam', cursive; }
+
+  .f-shadows .preview-greeting { font: 400 30px/1.2 'Shadows Into Light', cursive; }
+  .f-shadows .preview-message  { font: 400 19px/1.5 'Shadows Into Light', cursive; }
+  .f-shadows .preview-signoff  { font: 400 19px/1.4 'Shadows Into Light', cursive; }
+
+  .f-allison .preview-greeting { font: 400 44px/1.0 'Allison', cursive; }
+  .f-allison .preview-message  { font: 400 26px/1.3 'Allison', cursive; }
+  .f-allison .preview-signoff  { font: 400 26px/1.3 'Allison', cursive; }
+
+  .f-pacifico .preview-greeting { font: 400 28px/1.2 'Pacifico', cursive; }
+  .f-pacifico .preview-message  { font: 400 17px/1.6 'Pacifico', cursive; }
+  .f-pacifico .preview-signoff  { font: 400 17px/1.5 'Pacifico', cursive; }
+
+  .f-italianno .preview-greeting { font: 400 46px/1.0 'Italianno', cursive; }
+  .f-italianno .preview-message  { font: 400 28px/1.3 'Italianno', cursive; }
+  .f-italianno .preview-signoff  { font: 400 28px/1.3 'Italianno', cursive; }
+
+  .f-greatvibes .preview-greeting { font: 400 36px/1.1 'Great Vibes', cursive; }
+  .f-greatvibes .preview-message  { font: 400 24px/1.35 'Great Vibes', cursive; }
+  .f-greatvibes .preview-signoff  { font: 400 24px/1.3 'Great Vibes', cursive; }
+
+  .f-tangerine .preview-greeting { font: 700 44px/1.0 'Tangerine', cursive; }
+  .f-tangerine .preview-message  { font: 400 26px/1.3 'Tangerine', cursive; }
+  .f-tangerine .preview-signoff  { font: 700 26px/1.3 'Tangerine', cursive; }
+
+  .f-marck .preview-greeting { font: 400 32px/1.1 'Marck Script', cursive; }
+  .f-marck .preview-message  { font: 400 20px/1.45 'Marck Script', cursive; }
+  .f-marck .preview-signoff  { font: 400 20px/1.4 'Marck Script', cursive; }
+
+  .f-cookie .preview-greeting { font: 400 32px/1.1 'Cookie', cursive; }
+  .f-cookie .preview-message  { font: 400 20px/1.45 'Cookie', cursive; }
+  .f-cookie .preview-signoff  { font: 400 20px/1.4 'Cookie', cursive; }
+
+  .f-reenie .preview-greeting { font: 400 30px/1.2 'Reenie Beanie', cursive; }
+  .f-reenie .preview-message  { font: 400 22px/1.4 'Reenie Beanie', cursive; }
+  .f-reenie .preview-signoff  { font: 400 22px/1.35 'Reenie Beanie', cursive; }
+
+  .f-justanother .preview-greeting { font: 400 32px/1.1 'Just Another Hand', cursive; }
+  .f-justanother .preview-message  { font: 400 24px/1.35 'Just Another Hand', cursive; }
+  .f-justanother .preview-signoff  { font: 400 24px/1.3 'Just Another Hand', cursive; }
+
+  .f-pinyon .preview-greeting { font: 400 36px/1.1 'Pinyon Script', cursive; }
+  .f-pinyon .preview-message  { font: 400 22px/1.4 'Pinyon Script', cursive; }
+  .f-pinyon .preview-signoff  { font: 400 22px/1.4 'Pinyon Script', cursive; }
+
+  .f-mrsaint .preview-greeting { font: 400 38px/1.0 'Mrs Saint Delafield', cursive; }
+  .f-mrsaint .preview-message  { font: 400 24px/1.3 'Mrs Saint Delafield', cursive; }
+  .f-mrsaint .preview-signoff  { font: 400 24px/1.3 'Mrs Saint Delafield', cursive; }
+
+  /* Refined serifs — for comparison */
+  .f-cormorant .preview-greeting { font: italic 400 30px/1.1 'Cormorant Garamond', serif; }
+  .f-cormorant .preview-message  { font: italic 400 19px/1.6 'Cormorant Garamond', serif; }
+  .f-cormorant .preview-signoff  { font: italic 400 19px/1.5 'Cormorant Garamond', serif; }
+
+  .f-playfair .preview-greeting { font: italic 400 28px/1.2 'Playfair Display', serif; }
+  .f-playfair .preview-message  { font: italic 400 17px/1.6 'Playfair Display', serif; }
+  .f-playfair .preview-signoff  { font: italic 400 17px/1.5 'Playfair Display', serif; }
+
+  .f-fraunces .preview-greeting { font: italic 400 30px/1.1 'Fraunces', serif; }
+  .f-fraunces .preview-message  { font: italic 400 18px/1.6 'Fraunces', serif; }
+  .f-fraunces .preview-signoff  { font: italic 400 18px/1.5 'Fraunces', serif; }
+
+  /* Quick anchor strip */
+  .quick-jump {
+    max-width: 1300px;
+    margin: 0 auto 30px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .quick-jump a {
+    display: inline-block;
+    margin: 0 12px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+    padding-bottom: 2px;
+  }
+  .quick-jump a:hover { color: var(--rust); border-bottom-color: var(--rust); }
+  .section-label {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rust);
+    padding: 14px 0 4px;
+    border-top: 1px dashed rgba(42,37,32,0.2);
+    margin-top: 16px;
+  }
+  .section-label:first-child { margin-top: 0; border-top: none; padding-top: 0; }
+
+  @media (max-width: 700px) {
+    .grid { gap: 16px; }
+    .font-card { padding: 20px 18px 18px; }
+    body { padding: 24px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="eyebrow">Bloomletter · Card Type</div>
+  <h1>Pick a font for the card</h1>
+  <p class="sub">Each preview shows what a real bouquet note will look like — greeting, message body, and signature. Tell me the name of the one you want and I'll apply it.</p>
+  <a class="back-link" href="./">← Back to studio</a>
+</header>
+
+<nav class="quick-jump">
+  <a href="#handwritten">Handwritten</a>
+  <a href="#script">Script</a>
+  <a href="#serif">Refined serif</a>
+</nav>
+
+<div class="grid">
+
+  <div class="section-label" id="handwritten">Handwritten · Casual</div>
+
+  <div class="font-card f-caveat current">
+    <div class="font-label"><span class="font-name">Caveat</span><span class="font-meta">friendly · legible</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-patrick">
+    <div class="font-label"><span class="font-name">Patrick Hand</span><span class="font-meta">neat · everyday</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-indie">
+    <div class="font-label"><span class="font-name">Indie Flower</span><span class="font-meta">playful · breezy</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-kalam">
+    <div class="font-label"><span class="font-name">Kalam</span><span class="font-meta">soft · rounded</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-shadows">
+    <div class="font-label"><span class="font-name">Shadows Into Light</span><span class="font-meta">light · airy</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-reenie">
+    <div class="font-label"><span class="font-name">Reenie Beanie</span><span class="font-meta">notebook · casual</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-justanother">
+    <div class="font-label"><span class="font-name">Just Another Hand</span><span class="font-meta">tall · informal</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-homemade">
+    <div class="font-label"><span class="font-name">Homemade Apple</span><span class="font-meta">pen on paper · slow</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="section-label" id="script">Script · Elegant / Romantic</div>
+
+  <div class="font-card f-dancing">
+    <div class="font-label"><span class="font-name">Dancing Script</span><span class="font-meta">flowy · classic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-sacramento">
+    <div class="font-label"><span class="font-name">Sacramento</span><span class="font-meta">single-stroke · sleek</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-marck">
+    <div class="font-label"><span class="font-name">Marck Script</span><span class="font-meta">brushy · personal</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-cookie">
+    <div class="font-label"><span class="font-name">Cookie</span><span class="font-meta">soft · sweet</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-pacifico">
+    <div class="font-label"><span class="font-name">Pacifico</span><span class="font-meta">bold · 60s vibe</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-allison">
+    <div class="font-label"><span class="font-name">Allison</span><span class="font-meta">tall · delicate</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-italianno">
+    <div class="font-label"><span class="font-name">Italianno</span><span class="font-meta">copperplate · classic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-greatvibes">
+    <div class="font-label"><span class="font-name">Great Vibes</span><span class="font-meta">wedding · romantic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-tangerine">
+    <div class="font-label"><span class="font-name">Tangerine</span><span class="font-meta">thin · elegant</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-pinyon">
+    <div class="font-label"><span class="font-name">Pinyon Script</span><span class="font-meta">thin · refined</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-mrsaint">
+    <div class="font-label"><span class="font-name">Mrs Saint Delafield</span><span class="font-meta">vintage · letterhead</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="section-label" id="serif">Refined Serif · Printed-card feel</div>
+
+  <div class="font-card f-cormorant">
+    <div class="font-label"><span class="font-name">Cormorant Garamond</span><span class="font-meta">previous default · italic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-fraunces">
+    <div class="font-label"><span class="font-name">Fraunces</span><span class="font-meta">editorial · italic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+  <div class="font-card f-playfair">
+    <div class="font-label"><span class="font-name">Playfair Display</span><span class="font-meta">magazine · italic</span></div>
+    <p class="preview-greeting">Dear <span class="name">Sarah</span>,</p>
+    <p class="preview-message">I picked these because you're thoughtful and I miss you very much. Hope this brightens your day — whenever it finds you.</p>
+    <p class="preview-signoff"><span class="rule"></span>— with love, <span class="name">Tom</span></p>
+  </div>
+
+</div>
+
+</body>
+</html>

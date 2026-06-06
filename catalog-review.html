@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog Review — Bloomletter</title>
+<style>
+  :root { --cream:#f4ede2; --ink:#2a2520; --rust:#a04a2a; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--cream); color:var(--ink); font-family:system-ui,sans-serif; padding:32px; }
+  h1 { font-size:28px; margin-bottom:8px; }
+  .subtitle { font-size:14px; color:#5a4f44; margin-bottom:32px; }
+  .group-title { font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--rust);
+    margin:32px 0 12px; padding-bottom:6px; border-bottom:1px solid rgba(42,37,32,.2); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; }
+  .card { background:#fff9f2; border:1px solid rgba(42,37,32,.12); border-radius:4px;
+    padding:8px; display:flex; flex-direction:column; gap:6px; }
+  .thumb { height:100px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .thumb img { max-height:100%; max-width:100%; object-fit:contain; }
+  .meta { display:flex; flex-direction:column; gap:2px; }
+  .key  { font-size:11px; font-weight:600; color:var(--ink); }
+  .role { font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:#fff;
+    padding:1px 5px; border-radius:2px; width:fit-content; }
+  .name { font-size:11px; color:var(--ink); }
+  .tags { font-size:9px; color:#5a4f44; }
+  .filter-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px; }
+  .filter-btn { font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+    padding:5px 12px; border:1px solid rgba(42,37,32,.25); border-radius:2px;
+    background:transparent; cursor:pointer; }
+  .filter-btn.active { background:var(--rust); color:#fff; border-color:var(--rust); }
+</style>
+</head>
+<body>
+<h1>Catalog Review</h1>
+<p class="subtitle">186 stems · Edit catalog.json to fix any wrong tags, then refresh.</p>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterRole('all')">All</button>
+  <button class="filter-btn" onclick="filterRole('focal')">Focal</button>
+  <button class="filter-btn" onclick="filterRole('filler')">Filler</button>
+  <button class="filter-btn" onclick="filterRole('greenery')">Greenery</button>
+  <button class="filter-btn" onclick="filterRole('accent')">Accent</button>
+</div>
+
+<h2 class="group-title">Set 1</h2><div class="grid">
+      <div class="card" data-key="stem-1">
+        <div class="thumb"><img src="bloomletter/stems/stem-1.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-1</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Lily</span>
+          <span class="tags">lily · pink · cartoon</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-2">
+        <div class="thumb"><img src="bloomletter/stems/stem-2.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-2</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Daisy</span>
+          <span class="tags">daisy · yellow · cartoon</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-3">
+        <div class="thumb"><img src="bloomletter/stems/stem-3.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-3</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Rose</span>
+          <span class="tags">rose · red · cartoon</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-4">
+        <div class="thumb"><img src="bloomletter/stems/stem-4.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-4</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Tulip</span>
+          <span class="tags">tulip · red · cartoon</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-5">
+        <div class="thumb"><img src="bloomletter/stems/stem-5.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-5</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Bud</span>
+          <span class="tags">bud · pink · cartoon</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-6">
+        <div class="thumb"><img src="bloomletter/stems/stem-6.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-6</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cartoon Sunflower</span>
+          <span class="tags">sunflower · yellow · cartoon</span>
+        </div>
+      </div></div><h2 class="group-title">Set 2</h2><div class="grid">
+      <div class="card" data-key="stem-7">
+        <div class="thumb"><img src="bloomletter/stems/stem-7.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-7</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 7</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-8">
+        <div class="thumb"><img src="bloomletter/stems/stem-8.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-8</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 8</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-9">
+        <div class="thumb"><img src="bloomletter/stems/stem-9.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-9</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 9</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-10">
+        <div class="thumb"><img src="bloomletter/stems/stem-10.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-10</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 10</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-11">
+        <div class="thumb"><img src="bloomletter/stems/stem-11.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-11</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 11</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-12">
+        <div class="thumb"><img src="bloomletter/stems/stem-12.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-12</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 12</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-13">
+        <div class="thumb"><img src="bloomletter/stems/stem-13.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-13</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 13</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-14">
+        <div class="thumb"><img src="bloomletter/stems/stem-14.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-14</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 14</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-15">
+        <div class="thumb"><img src="bloomletter/stems/stem-15.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-15</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 15</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-16">
+        <div class="thumb"><img src="bloomletter/stems/stem-16.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-16</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 16</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-17">
+        <div class="thumb"><img src="bloomletter/stems/stem-17.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-17</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 17</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-18">
+        <div class="thumb"><img src="bloomletter/stems/stem-18.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-18</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 18</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-19">
+        <div class="thumb"><img src="bloomletter/stems/stem-19.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-19</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 19</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-20">
+        <div class="thumb"><img src="bloomletter/stems/stem-20.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-20</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 20</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-21">
+        <div class="thumb"><img src="bloomletter/stems/stem-21.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-21</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 21</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-22">
+        <div class="thumb"><img src="bloomletter/stems/stem-22.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-22</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 22</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-23">
+        <div class="thumb"><img src="bloomletter/stems/stem-23.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-23</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 23</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-24">
+        <div class="thumb"><img src="bloomletter/stems/stem-24.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-24</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 24</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-25">
+        <div class="thumb"><img src="bloomletter/stems/stem-25.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-25</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 25</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-26">
+        <div class="thumb"><img src="bloomletter/stems/stem-26.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-26</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 26</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-27">
+        <div class="thumb"><img src="bloomletter/stems/stem-27.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-27</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 27</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-28">
+        <div class="thumb"><img src="bloomletter/stems/stem-28.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-28</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 28</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-29">
+        <div class="thumb"><img src="bloomletter/stems/stem-29.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-29</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Line-art Flower 29</span>
+          <span class="tags">flower · black-and-white · line-art</span>
+        </div>
+      </div></div><h2 class="group-title">Set 3</h2><div class="grid">
+      <div class="card" data-key="stem-30">
+        <div class="thumb"><img src="bloomletter/stems/stem-30.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-30</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-31">
+        <div class="thumb"><img src="bloomletter/stems/stem-31.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-31</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-32">
+        <div class="thumb"><img src="bloomletter/stems/stem-32.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-32</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Wreath</span>
+          <span class="tags">wreath · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-33">
+        <div class="thumb"><img src="bloomletter/stems/stem-33.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-33</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Heart</span>
+          <span class="tags">heart · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-34">
+        <div class="thumb"><img src="bloomletter/stems/stem-34.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-34</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Butterfly</span>
+          <span class="tags">butterfly · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-35">
+        <div class="thumb"><img src="bloomletter/stems/stem-35.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-35</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Butterfly</span>
+          <span class="tags">butterfly · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-36">
+        <div class="thumb"><img src="bloomletter/stems/stem-36.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-36</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Doodle Feather</span>
+          <span class="tags">feather · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-37">
+        <div class="thumb"><img src="bloomletter/stems/stem-37.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-37</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-38">
+        <div class="thumb"><img src="bloomletter/stems/stem-38.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-38</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-39">
+        <div class="thumb"><img src="bloomletter/stems/stem-39.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-39</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-40">
+        <div class="thumb"><img src="bloomletter/stems/stem-40.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-40</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-41">
+        <div class="thumb"><img src="bloomletter/stems/stem-41.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-41</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Doodle Branch</span>
+          <span class="tags">branch · mixed · doodle</span>
+        </div>
+      </div></div><h2 class="group-title">Set 4</h2><div class="grid">
+      <div class="card" data-key="stem-42">
+        <div class="thumb"><img src="bloomletter/stems/stem-42.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-42</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Yellow Rose</span>
+          <span class="tags">rose · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-43">
+        <div class="thumb"><img src="bloomletter/stems/stem-43.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-43</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Orange Tulip</span>
+          <span class="tags">tulip · orange · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-44">
+        <div class="thumb"><img src="bloomletter/stems/stem-44.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-44</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Coral Bouquet</span>
+          <span class="tags">mixed · orange · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-45">
+        <div class="thumb"><img src="bloomletter/stems/stem-45.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-45</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Peony Cluster</span>
+          <span class="tags">peony · pink · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-46">
+        <div class="thumb"><img src="bloomletter/stems/stem-46.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-46</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Soft Rose</span>
+          <span class="tags">rose · pink · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-47">
+        <div class="thumb"><img src="bloomletter/stems/stem-47.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-47</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Soft Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 5</h2><div class="grid">
+      <div class="card" data-key="stem-48">
+        <div class="thumb"><img src="bloomletter/stems/stem-48.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-48</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-49">
+        <div class="thumb"><img src="bloomletter/stems/stem-49.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-49</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-50">
+        <div class="thumb"><img src="bloomletter/stems/stem-50.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-50</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-51">
+        <div class="thumb"><img src="bloomletter/stems/stem-51.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-51</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-52">
+        <div class="thumb"><img src="bloomletter/stems/stem-52.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-52</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-53">
+        <div class="thumb"><img src="bloomletter/stems/stem-53.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-53</span>
+          <span class="role" style="background:#5a7235">filler</span>
+          <span class="name">Mimosa Branch</span>
+          <span class="tags">mimosa · yellow · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 6</h2><div class="grid">
+      <div class="card" data-key="stem-54">
+        <div class="thumb"><img src="bloomletter/stems/stem-54.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-54</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Iris</span>
+          <span class="tags">iris · purple · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-55">
+        <div class="thumb"><img src="bloomletter/stems/stem-55.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-55</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Crocus</span>
+          <span class="tags">crocus · purple · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-56">
+        <div class="thumb"><img src="bloomletter/stems/stem-56.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-56</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Hyacinth</span>
+          <span class="tags">hyacinth · blue · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-57">
+        <div class="thumb"><img src="bloomletter/stems/stem-57.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-57</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-58">
+        <div class="thumb"><img src="bloomletter/stems/stem-58.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-58</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-59">
+        <div class="thumb"><img src="bloomletter/stems/stem-59.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-59</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-60">
+        <div class="thumb"><img src="bloomletter/stems/stem-60.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-60</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-61">
+        <div class="thumb"><img src="bloomletter/stems/stem-61.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-61</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-62">
+        <div class="thumb"><img src="bloomletter/stems/stem-62.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-62</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Spring Flower</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 7</h2><div class="grid">
+      <div class="card" data-key="stem-63">
+        <div class="thumb"><img src="bloomletter/stems/stem-63.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-63</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Red Daisy</span>
+          <span class="tags">daisy · red · painterly</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-64">
+        <div class="thumb"><img src="bloomletter/stems/stem-64.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-64</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Geranium</span>
+          <span class="tags">geranium · pink · painterly</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-65">
+        <div class="thumb"><img src="bloomletter/stems/stem-65.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-65</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Buttercup</span>
+          <span class="tags">buttercup · yellow · painterly</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-66">
+        <div class="thumb"><img src="bloomletter/stems/stem-66.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-66</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Primrose</span>
+          <span class="tags">primrose · mixed · painterly</span>
+        </div>
+      </div></div><h2 class="group-title">Set 8</h2><div class="grid">
+      <div class="card" data-key="stem-67">
+        <div class="thumb"><img src="bloomletter/stems/stem-67.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-67</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Grass Tuft</span>
+          <span class="tags">grass · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-68">
+        <div class="thumb"><img src="bloomletter/stems/stem-68.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-68</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Grass Tuft</span>
+          <span class="tags">grass · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-69">
+        <div class="thumb"><img src="bloomletter/stems/stem-69.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-69</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Fern</span>
+          <span class="tags">fern · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-70">
+        <div class="thumb"><img src="bloomletter/stems/stem-70.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-70</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Fern</span>
+          <span class="tags">fern · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-71">
+        <div class="thumb"><img src="bloomletter/stems/stem-71.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-71</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Eucalyptus</span>
+          <span class="tags">eucalyptus · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-72">
+        <div class="thumb"><img src="bloomletter/stems/stem-72.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-72</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Eucalyptus</span>
+          <span class="tags">eucalyptus · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-73">
+        <div class="thumb"><img src="bloomletter/stems/stem-73.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-73</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Agave</span>
+          <span class="tags">agave · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-74">
+        <div class="thumb"><img src="bloomletter/stems/stem-74.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-74</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Leaf Sprig</span>
+          <span class="tags">leaf · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-75">
+        <div class="thumb"><img src="bloomletter/stems/stem-75.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-75</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Leaf Sprig</span>
+          <span class="tags">leaf · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-76">
+        <div class="thumb"><img src="bloomletter/stems/stem-76.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-76</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Leaf Sprig</span>
+          <span class="tags">leaf · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-77">
+        <div class="thumb"><img src="bloomletter/stems/stem-77.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-77</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Grass Sprig</span>
+          <span class="tags">grass · green · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-78">
+        <div class="thumb"><img src="bloomletter/stems/stem-78.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-78</span>
+          <span class="role" style="background:#3a6b3a">greenery</span>
+          <span class="name">Branch</span>
+          <span class="tags">branch · green · doodle</span>
+        </div>
+      </div></div><h2 class="group-title">Set 9</h2><div class="grid">
+      <div class="card" data-key="stem-79">
+        <div class="thumb"><img src="bloomletter/stems/stem-79.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-79</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Cyclamen</span>
+          <span class="tags">cyclamen · pink · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-80">
+        <div class="thumb"><img src="bloomletter/stems/stem-80.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-80</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Marigold</span>
+          <span class="tags">marigold · orange · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-81">
+        <div class="thumb"><img src="bloomletter/stems/stem-81.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-81</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Torch Lily</span>
+          <span class="tags">torch-lily · orange · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-82">
+        <div class="thumb"><img src="bloomletter/stems/stem-82.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-82</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Orchid</span>
+          <span class="tags">orchid · purple · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-83">
+        <div class="thumb"><img src="bloomletter/stems/stem-83.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-83</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Lotus</span>
+          <span class="tags">lotus · pink · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-84">
+        <div class="thumb"><img src="bloomletter/stems/stem-84.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-84</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Daffodil</span>
+          <span class="tags">daffodil · yellow · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 10</h2><div class="grid">
+      <div class="card" data-key="stem-85">
+        <div class="thumb"><img src="bloomletter/stems/stem-85.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-85</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Yellow Tulip</span>
+          <span class="tags">tulip · yellow · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-86">
+        <div class="thumb"><img src="bloomletter/stems/stem-86.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-86</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Pink Tulip</span>
+          <span class="tags">tulip · pink · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-87">
+        <div class="thumb"><img src="bloomletter/stems/stem-87.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-87</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Hibiscus</span>
+          <span class="tags">hibiscus · pink · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-88">
+        <div class="thumb"><img src="bloomletter/stems/stem-88.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-88</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Daisy</span>
+          <span class="tags">daisy · white · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-89">
+        <div class="thumb"><img src="bloomletter/stems/stem-89.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-89</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Poppy</span>
+          <span class="tags">poppy · red · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-90">
+        <div class="thumb"><img src="bloomletter/stems/stem-90.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-90</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Rose</span>
+          <span class="tags">rose · red · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-91">
+        <div class="thumb"><img src="bloomletter/stems/stem-91.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-91</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Doodle Flower</span>
+          <span class="tags">flower · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-92">
+        <div class="thumb"><img src="bloomletter/stems/stem-92.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-92</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Doodle Flower</span>
+          <span class="tags">flower · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-93">
+        <div class="thumb"><img src="bloomletter/stems/stem-93.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-93</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Doodle Flower</span>
+          <span class="tags">flower · mixed · doodle</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-94">
+        <div class="thumb"><img src="bloomletter/stems/stem-94.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-94</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Doodle Flower</span>
+          <span class="tags">flower · mixed · doodle</span>
+        </div>
+      </div></div><h2 class="group-title">Set 11</h2><div class="grid">
+      <div class="card" data-key="stem-95">
+        <div class="thumb"><img src="bloomletter/stems/stem-95.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-95</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Daffodil</span>
+          <span class="tags">daffodil · yellow · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-96">
+        <div class="thumb"><img src="bloomletter/stems/stem-96.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-96</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Tulip</span>
+          <span class="tags">tulip · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-97">
+        <div class="thumb"><img src="bloomletter/stems/stem-97.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-97</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Carnation</span>
+          <span class="tags">carnation · pink · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-98">
+        <div class="thumb"><img src="bloomletter/stems/stem-98.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-98</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Orchid</span>
+          <span class="tags">orchid · purple · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-99">
+        <div class="thumb"><img src="bloomletter/stems/stem-99.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-99</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Daisy</span>
+          <span class="tags">daisy · white · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-100">
+        <div class="thumb"><img src="bloomletter/stems/stem-100.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-100</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Rose</span>
+          <span class="tags">rose · red · realistic</span>
+        </div>
+      </div></div><h2 class="group-title">Set 12</h2><div class="grid">
+      <div class="card" data-key="stem-101">
+        <div class="thumb"><img src="bloomletter/stems/stem-101.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-101</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 101</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-102">
+        <div class="thumb"><img src="bloomletter/stems/stem-102.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-102</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 102</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-103">
+        <div class="thumb"><img src="bloomletter/stems/stem-103.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-103</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 103</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-104">
+        <div class="thumb"><img src="bloomletter/stems/stem-104.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-104</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 104</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-105">
+        <div class="thumb"><img src="bloomletter/stems/stem-105.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-105</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 105</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-106">
+        <div class="thumb"><img src="bloomletter/stems/stem-106.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-106</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 106</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-107">
+        <div class="thumb"><img src="bloomletter/stems/stem-107.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-107</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 107</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-108">
+        <div class="thumb"><img src="bloomletter/stems/stem-108.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-108</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 108</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-109">
+        <div class="thumb"><img src="bloomletter/stems/stem-109.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-109</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 109</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-110">
+        <div class="thumb"><img src="bloomletter/stems/stem-110.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-110</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 110</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-111">
+        <div class="thumb"><img src="bloomletter/stems/stem-111.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-111</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 111</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-112">
+        <div class="thumb"><img src="bloomletter/stems/stem-112.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-112</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 112</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-113">
+        <div class="thumb"><img src="bloomletter/stems/stem-113.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-113</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 113</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-114">
+        <div class="thumb"><img src="bloomletter/stems/stem-114.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-114</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 114</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-115">
+        <div class="thumb"><img src="bloomletter/stems/stem-115.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-115</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 115</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 13</h2><div class="grid">
+      <div class="card" data-key="stem-116">
+        <div class="thumb"><img src="bloomletter/stems/stem-116.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-116</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 116</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-117">
+        <div class="thumb"><img src="bloomletter/stems/stem-117.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-117</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 117</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-118">
+        <div class="thumb"><img src="bloomletter/stems/stem-118.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-118</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 118</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-119">
+        <div class="thumb"><img src="bloomletter/stems/stem-119.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-119</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 119</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-120">
+        <div class="thumb"><img src="bloomletter/stems/stem-120.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-120</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 120</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-121">
+        <div class="thumb"><img src="bloomletter/stems/stem-121.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-121</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 121</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-122">
+        <div class="thumb"><img src="bloomletter/stems/stem-122.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-122</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 122</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-123">
+        <div class="thumb"><img src="bloomletter/stems/stem-123.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-123</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 123</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-124">
+        <div class="thumb"><img src="bloomletter/stems/stem-124.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-124</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 124</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-125">
+        <div class="thumb"><img src="bloomletter/stems/stem-125.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-125</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 125</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-126">
+        <div class="thumb"><img src="bloomletter/stems/stem-126.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-126</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 126</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-127">
+        <div class="thumb"><img src="bloomletter/stems/stem-127.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-127</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 127</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-128">
+        <div class="thumb"><img src="bloomletter/stems/stem-128.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-128</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 128</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-129">
+        <div class="thumb"><img src="bloomletter/stems/stem-129.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-129</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 129</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-130">
+        <div class="thumb"><img src="bloomletter/stems/stem-130.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-130</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 130</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-131">
+        <div class="thumb"><img src="bloomletter/stems/stem-131.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-131</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 131</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-132">
+        <div class="thumb"><img src="bloomletter/stems/stem-132.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-132</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 132</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-133">
+        <div class="thumb"><img src="bloomletter/stems/stem-133.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-133</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 133</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-134">
+        <div class="thumb"><img src="bloomletter/stems/stem-134.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-134</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 134</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-135">
+        <div class="thumb"><img src="bloomletter/stems/stem-135.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-135</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 135</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-136">
+        <div class="thumb"><img src="bloomletter/stems/stem-136.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-136</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 136</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-137">
+        <div class="thumb"><img src="bloomletter/stems/stem-137.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-137</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 137</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-138">
+        <div class="thumb"><img src="bloomletter/stems/stem-138.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-138</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 138</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-139">
+        <div class="thumb"><img src="bloomletter/stems/stem-139.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-139</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 139</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-140">
+        <div class="thumb"><img src="bloomletter/stems/stem-140.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-140</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 140</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-141">
+        <div class="thumb"><img src="bloomletter/stems/stem-141.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-141</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 141</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-142">
+        <div class="thumb"><img src="bloomletter/stems/stem-142.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-142</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 142</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 14</h2><div class="grid">
+      <div class="card" data-key="stem-143">
+        <div class="thumb"><img src="bloomletter/stems/stem-143.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-143</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 143</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-144">
+        <div class="thumb"><img src="bloomletter/stems/stem-144.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-144</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 144</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-145">
+        <div class="thumb"><img src="bloomletter/stems/stem-145.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-145</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 145</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-146">
+        <div class="thumb"><img src="bloomletter/stems/stem-146.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-146</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 146</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-147">
+        <div class="thumb"><img src="bloomletter/stems/stem-147.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-147</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 147</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-148">
+        <div class="thumb"><img src="bloomletter/stems/stem-148.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-148</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 148</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-149">
+        <div class="thumb"><img src="bloomletter/stems/stem-149.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-149</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 149</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-150">
+        <div class="thumb"><img src="bloomletter/stems/stem-150.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-150</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 150</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-151">
+        <div class="thumb"><img src="bloomletter/stems/stem-151.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-151</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 151</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-152">
+        <div class="thumb"><img src="bloomletter/stems/stem-152.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-152</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 152</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-153">
+        <div class="thumb"><img src="bloomletter/stems/stem-153.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-153</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Realistic Flower 153</span>
+          <span class="tags">flower · mixed · realistic</span>
+        </div>
+      </div></div><h2 class="group-title">Set 15</h2><div class="grid">
+      <div class="card" data-key="stem-154">
+        <div class="thumb"><img src="bloomletter/stems/stem-154.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-154</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Butterfly</span>
+          <span class="tags">butterfly · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-155">
+        <div class="thumb"><img src="bloomletter/stems/stem-155.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-155</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 155</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-156">
+        <div class="thumb"><img src="bloomletter/stems/stem-156.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-156</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 156</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-157">
+        <div class="thumb"><img src="bloomletter/stems/stem-157.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-157</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 157</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-158">
+        <div class="thumb"><img src="bloomletter/stems/stem-158.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-158</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 158</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-159">
+        <div class="thumb"><img src="bloomletter/stems/stem-159.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-159</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 159</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-160">
+        <div class="thumb"><img src="bloomletter/stems/stem-160.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-160</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Butterfly</span>
+          <span class="tags">butterfly · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-161">
+        <div class="thumb"><img src="bloomletter/stems/stem-161.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-161</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 161</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-162">
+        <div class="thumb"><img src="bloomletter/stems/stem-162.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-162</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 162</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-163">
+        <div class="thumb"><img src="bloomletter/stems/stem-163.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-163</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 163</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-164">
+        <div class="thumb"><img src="bloomletter/stems/stem-164.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-164</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 164</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-165">
+        <div class="thumb"><img src="bloomletter/stems/stem-165.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-165</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 165</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-166">
+        <div class="thumb"><img src="bloomletter/stems/stem-166.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-166</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 166</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-167">
+        <div class="thumb"><img src="bloomletter/stems/stem-167.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-167</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 167</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-168">
+        <div class="thumb"><img src="bloomletter/stems/stem-168.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-168</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 168</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-169">
+        <div class="thumb"><img src="bloomletter/stems/stem-169.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-169</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 169</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-170">
+        <div class="thumb"><img src="bloomletter/stems/stem-170.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-170</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 170</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-171">
+        <div class="thumb"><img src="bloomletter/stems/stem-171.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-171</span>
+          <span class="role" style="background:#5a4f8a">accent</span>
+          <span class="name">Butterfly</span>
+          <span class="tags">butterfly · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-172">
+        <div class="thumb"><img src="bloomletter/stems/stem-172.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-172</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 172</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-173">
+        <div class="thumb"><img src="bloomletter/stems/stem-173.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-173</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 173</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 16</h2><div class="grid">
+      <div class="card" data-key="stem-174">
+        <div class="thumb"><img src="bloomletter/stems/stem-174.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-174</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 174</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-175">
+        <div class="thumb"><img src="bloomletter/stems/stem-175.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-175</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 175</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-176">
+        <div class="thumb"><img src="bloomletter/stems/stem-176.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-176</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 176</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-177">
+        <div class="thumb"><img src="bloomletter/stems/stem-177.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-177</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 177</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-178">
+        <div class="thumb"><img src="bloomletter/stems/stem-178.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-178</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 178</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-179">
+        <div class="thumb"><img src="bloomletter/stems/stem-179.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-179</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 179</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-180">
+        <div class="thumb"><img src="bloomletter/stems/stem-180.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-180</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 180</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-181">
+        <div class="thumb"><img src="bloomletter/stems/stem-181.png" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-181</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 181</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div><h2 class="group-title">Set 99</h2><div class="grid">
+      <div class="card" data-key="stem-200">
+        <div class="thumb"><img src="bloomletter/stems/stem-200.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-200</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 200</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-201">
+        <div class="thumb"><img src="bloomletter/stems/stem-201.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-201</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 201</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-202">
+        <div class="thumb"><img src="bloomletter/stems/stem-202.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-202</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 202</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-203">
+        <div class="thumb"><img src="bloomletter/stems/stem-203.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-203</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 203</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div>
+      <div class="card" data-key="stem-204">
+        <div class="thumb"><img src="bloomletter/stems/stem-204.svg.svg" loading="lazy"></div>
+        <div class="meta">
+          <span class="key">stem-204</span>
+          <span class="role" style="background:#a04a2a">focal</span>
+          <span class="name">Illustrated Flower 204</span>
+          <span class="tags">flower · mixed · illustrated</span>
+        </div>
+      </div></div>
+
+<script>
+function filterRole(role) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.card').forEach(c => {
+    const r = c.querySelector('.role').textContent;
+    c.style.display = (role === 'all' || r === role) ? '' : 'none';
+  });
+  document.querySelectorAll('.group-title, .grid').forEach(el => {
+    if (el.classList.contains('grid')) {
+      const visible = [...el.querySelectorAll('.card')].some(c => c.style.display !== 'none');
+      el.style.display = visible ? '' : 'none';
+      const title = el.previousElementSibling;
+      if (title?.classList.contains('group-title')) title.style.display = el.style.display;
+    }
+  });
+}
+</script>
+</body>
+</html>

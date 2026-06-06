@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomletter — A Digital Florist</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.svg">
+<meta name="application-name" content="Bloomletter">
+<meta name="apple-mobile-web-app-title" content="Bloomletter">
+<meta name="description" content="A digital florist. Build a bouquet by hand, write a note, send it to someone you've been thinking of.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bloomletter">
+<meta property="og:title" content="Bloomletter — A Digital Florist">
+<meta property="og:description" content="Send a bouquet across any distance. Gather flowers, write a note, share with a link.">
+<meta property="og:image" content="/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bloomletter — Send a bouquet across any distance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bloomletter — A Digital Florist">
+<meta name="twitter:description" content="Send a bouquet across any distance. Gather flowers, write a note, share with a link.">
+<meta name="twitter:image" content="/og-default.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede2;
+    --cream-deep: #ebe1d0;
+    --paper: #fcf8ef;
+    --ink: #2a2520;
+    --ink-soft: #5a4f44;
+    --rust: #a04a2a;
+    --rust-dark: #7d3618;
+    --moss: #5a6b3a;
+    --blush: #d4a59a;
+    --gold: #b88a3e;
+    --paper-shadow: rgba(60, 40, 20, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { overflow-x: hidden; }
+
+  body {
+    background-color: var(--cream);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(160, 74, 42, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(90, 107, 58, 0.05) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+  @media (max-width: 600px) { .nav { padding: 20px 24px; } }
+  .nav-mark {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-mark svg { width: 18px; height: 18px; color: var(--rust); }
+  .nav-links {
+    display: flex; gap: 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: 60px 40px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 75vh;
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 40px 24px 60px; gap: 40px; }
+  }
+
+  .hero-left { position: relative; }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 32px; height: 1px; background: var(--rust);
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(56px, 10vw, 128px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-title .ital { font-style: italic; font-weight: 400; }
+  .hero-title .rust { color: var(--rust); font-style: italic; font-weight: 300; }
+
+  .hero-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+  .hero-body em { color: var(--ink); font-style: italic; }
+
+  .hero-cta {
+    display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    background: var(--ink); color: var(--cream);
+    border: none; padding: 18px 36px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 12px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 2px; position: relative;
+  }
+  .btn-primary:hover {
+    background: var(--rust);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(160, 74, 42, 0.3);
+  }
+  .btn-primary .arr { transition: transform 0.3s; }
+  .btn-primary:hover .arr { transform: translateX(4px); }
+
+  .btn-ghost {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase;
+    background: transparent; color: var(--ink);
+    border: 1px solid rgba(42, 37, 32, 0.3);
+    padding: 17px 30px;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.25s; border-radius: 2px;
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  /* Tag stamps */
+  .stamps {
+    display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap;
+  }
+  .stamp {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stamp::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--rust);
+  }
+
+  /* ============ HERO BOUQUET ============ */
+  .hero-right {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+    min-height: 500px;
+  }
+  .bouquet-frame {
+    position: relative;
+    width: 100%; max-width: 480px;
+    aspect-ratio: 4/5;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(252, 248, 239, 0.95) 0%, rgba(244, 237, 226, 0.5) 60%),
+      var(--paper);
+    border: 1px solid rgba(42, 37, 32, 0.15);
+    box-shadow: 0 30px 60px rgba(60, 40, 20, 0.12), 0 4px 10px rgba(60, 40, 20, 0.06);
+    padding: 30px;
+    border-radius: 2px;
+    transform: rotate(-2deg);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bouquet-frame:hover { transform: rotate(0deg) translateY(-4px); }
+  .bouquet-frame::before {
+    content: ''; position: absolute;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px solid rgba(42, 37, 32, 0.12); pointer-events: none;
+  }
+  .bouquet-corner {
+    position: absolute;
+    font-family: 'Inter', sans-serif;
+    font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .bouquet-corner.tl { top: 24px; left: 28px; }
+  .bouquet-corner.tr { top: 24px; right: 28px; }
+  .bouquet-corner.bl { bottom: 24px; left: 28px; }
+  .bouquet-corner.br { bottom: 24px; right: 28px; }
+  .bouquet-canvas {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .bouquet-canvas svg { max-height: 100%; width: auto; }
+
+  /* Floating tag */
+  .floating-tag {
+    position: absolute;
+    bottom: -10px; right: -20px;
+    background: var(--paper);
+    border: 1px solid rgba(42, 37, 32, 0.2);
+    padding: 12px 18px;
+    transform: rotate(4deg);
+    box-shadow: 0 8px 20px var(--paper-shadow);
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 14px; color: var(--ink);
+    z-index: 2;
+  }
+  .floating-tag .small {
+    font-family: 'Inter', sans-serif; font-style: normal;
+    font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rust);
+    display: block; margin-bottom: 2px;
+  }
+
+  /* Petals scattered */
+  .petal-scatter { position: absolute; pointer-events: none; z-index: 1; }
+  .petal-scatter.p1 { top: -10px; left: -20px; transform: rotate(-25deg); }
+  .petal-scatter.p2 { top: 40%; right: -30px; transform: rotate(45deg); }
+  .petal-scatter.p3 { bottom: 80px; left: -30px; transform: rotate(-60deg); }
+
+  /* ============ STRIP DIVIDER ============ */
+  .strip {
+    padding: 30px 40px;
+    background: var(--ink); color: var(--cream);
+    overflow: hidden; position: relative;
+  }
+  .strip-track {
+    display: flex; gap: 50px;
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 22px;
+    white-space: nowrap;
+    animation: scroll 30s linear infinite;
+    align-items: center;
+  }
+  .strip-track span { display: inline-flex; align-items: center; gap: 50px; }
+  .strip-track svg { width: 14px; height: 14px; color: var(--rust); flex-shrink: 0; }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============ HOW IT WORKS ============ */
+  .how { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+  @media (max-width: 600px) { .how { padding: 60px 24px; } }
+
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--ink); line-height: 1.1;
+  }
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 18px; color: var(--ink-soft);
+    margin-top: 14px; max-width: 500px;
+    margin-left: auto; margin-right: auto;
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 40px; margin-top: 40px;
+  }
+  @media (max-width: 800px) { .steps { grid-template-columns: 1fr; gap: 30px; } }
+
+  .step { text-align: center; position: relative; }
+  .step-num {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+    font-size: 64px; color: var(--rust); line-height: 1;
+    margin-bottom: 12px; opacity: 0.4;
+  }
+  .step-illus {
+    width: 120px; height: 120px;
+    margin: 0 auto 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-title {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 26px; color: var(--ink); margin-bottom: 8px;
+  }
+  .step-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px; color: var(--ink-soft); line-height: 1.55;
+    max-width: 280px; margin: 0 auto;
+  }
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute; top: 130px; right: -40px;
+    width: 60px; height: 1px;
+    border-top: 1px dashed rgba(42, 37, 32, 0.2);
+  }
+  @media (max-width: 800px) { .step:not(:last-child)::after { display: none; } }
+
+  /* ============ GALLERY ============ */
+  .gallery {
+    padding: 100px 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(235, 225, 208, 0.4) 50%, transparent 100%);
+  }
+  @media (max-width: 600px) { .gallery { padding: 60px 24px; } }
+
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px; margin-top: 40px;
+  }
+  @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 480px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+  .gallery-card {
+    background: var(--paper);
+    border: 1px solid rgba(42, 37, 32, 0.12);
+    padding: 14px 10px 12px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer; text-decoration: none; color: var(--ink);
+    display: block; border-radius: 2px;
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 0 18px 30px var(--paper-shadow);
+  }
+  .gallery-card:nth-child(2n):hover { transform: translateY(-6px) rotate(1deg); }
+  .gallery-card .preview {
+    height: 160px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .gallery-card .preview svg,
+  .gallery-card .preview img { max-height: 160px; width: auto; object-fit: contain; }
+  .gallery-card .label {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 16px; color: var(--ink); margin-top: 6px;
+  }
+  .gallery-card .meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 8px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink-soft); margin-top: 2px;
+  }
+  .gallery-cta { text-align: center; margin-top: 50px; }
+
+  /* ============ STORY ============ */
+  .story {
+    padding: 100px 40px;
+    max-width: 900px; margin: 0 auto;
+    text-align: center; position: relative;
+  }
+  @media (max-width: 600px) { .story { padding: 60px 24px; } }
+
+  .story-ornament {
+    color: var(--rust); margin-bottom: 30px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .story-ornament .ln { width: 50px; height: 1px; background: var(--ink-soft); opacity: 0.5; }
+  .story-ornament svg { width: 16px; height: 16px; }
+
+  .story-quote {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.25; color: var(--ink); margin-bottom: 24px;
+  }
+  .story-quote .accent { color: var(--rust); }
+
+  .story-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; line-height: 1.65; color: var(--ink-soft);
+    max-width: 640px; margin: 0 auto;
+  }
+  .story-body p { margin-bottom: 16px; }
+
+  .story-sig {
+    margin-top: 30px;
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 18px; color: var(--ink);
+  }
+
+  /* ============ CLOSING CTA ============ */
+  .closing {
+    padding: 120px 40px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(160, 74, 42, 0.06) 0%, transparent 60%);
+    position: relative;
+  }
+  @media (max-width: 600px) { .closing { padding: 80px 24px; } }
+
+  .closing-title {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+    font-size: clamp(44px, 7vw, 88px);
+    color: var(--ink); line-height: 1; margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .closing-title .accent { color: var(--rust); font-weight: 400; }
+  .closing-body {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 20px; color: var(--ink-soft);
+    margin-bottom: 40px;
+    max-width: 520px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    border-top: 1px solid rgba(42, 37, 32, 0.15);
+    padding: 40px;
+    max-width: 1400px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--ink-soft);
+    flex-wrap: wrap; gap: 20px;
+  }
+  @media (max-width: 600px) { .footer { padding: 30px 24px; flex-direction: column; text-align: center; } }
+  .footer-mark {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 18px; color: var(--ink);
+    letter-spacing: 0; text-transform: none;
+  }
+  .footer-credit .deco { color: var(--rust); margin: 0 6px; }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(var(--base-rot, 0deg)) translateY(0); }
+    50% { transform: rotate(calc(var(--base-rot, 0deg) + 1.5deg)) translateY(-3px); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: rotate(var(--r, 0deg)) translate(0, 0); }
+    50% { transform: rotate(calc(var(--r, 0deg) + 8deg)) translate(4px, -6px); }
+  }
+  .sway { animation: sway 4.5s ease-in-out infinite; transform-origin: bottom center; }
+  .drift { animation: drift 6s ease-in-out infinite; }
+  .reveal { opacity: 0; animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .reveal.d1 { animation-delay: 0.1s; }
+  .reveal.d2 { animation-delay: 0.25s; }
+  .reveal.d3 { animation-delay: 0.4s; }
+  .reveal.d4 { animation-delay: 0.55s; }
+  .reveal.d5 { animation-delay: 0.7s; }
+
+  /* ============ LIVE LIBRARY SECTION ============ */
+  .live-library {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  @media (max-width: 600px) { .live-library { padding: 60px 20px; } }
+  .live-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+    min-height: 200px;
+  }
+  @media (max-width: 900px) { .live-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 600px) { .live-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
+  .live-card {
+    background: var(--paper);
+    border: 1px solid rgba(42, 37, 32, 0.12);
+    padding: 12px 10px 12px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    border-radius: 2px;
+  }
+  .live-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 26px var(--paper-shadow);
+  }
+  .live-frame {
+    aspect-ratio: 4/5;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(252, 248, 239, 0.95) 0%, rgba(244, 237, 226, 0.55) 70%),
+      var(--cream);
+    border: 1px solid rgba(42, 37, 32, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .live-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .live-frame .skl {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg,
+      rgba(244, 237, 226, 0.5) 0%,
+      rgba(252, 248, 239, 0.95) 50%,
+      rgba(244, 237, 226, 0.5) 100%);
+    background-size: 200% 100%;
+    animation: liveSkl 1.6s ease-in-out infinite;
+  }
+  @keyframes liveSkl {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  .live-ded {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin-top: 10px;
+    line-height: 1.3;
+  }
+  .live-ded em { font-style: italic; color: var(--rust); }
+  .live-ded .anon { font-style: italic; color: var(--ink-soft); opacity: 0.65; }
+  .live-empty, .live-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+  .live-empty .icn { font-size: 36px; color: var(--rust); opacity: 0.5; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-mark">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+    Bloomletter
+  </div>
+  <div class="nav-links">
+    <a href="#how">How It Works</a>
+    <a href="#gallery">Gallery</a>
+    <a href="library/">Library</a>
+    <a href="#story">Our Story</a>
+    <a href="bloomletter/">Open Studio</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Est. Today · A Digital Florist</div>
+    <h1 class="hero-title reveal d1">
+      Send a <span class="ital">bouquet</span><br>
+      <span class="rust">across</span> any distance.
+    </h1>
+    <p class="hero-body reveal d2">
+      Gather flowers by hand, tie them with twine, and send them with a note — all from wherever you happen to be. <em>No water needed.</em> No wilting. Just a little something for someone you've been thinking of.
+    </p>
+    <div class="hero-cta reveal d3">
+      <a class="btn-primary" href="bloomletter/">
+        Build a Bouquet
+        <span class="arr">→</span>
+      </a>
+      <a class="btn-ghost" href="#gallery">Browse Pre-Tied</a>
+    </div>
+    <div class="stamps reveal d4">
+      <div class="stamp">9 Flowers</div>
+      <div class="stamp">4 Vessels</div>
+      <div class="stamp">Hand Arranged</div>
+      <div class="stamp">Shareable Link</div>
+    </div>
+  </div>
+
+  <div class="hero-right reveal d2">
+    <svg class="petal-scatter p1 drift" style="--r:-25deg" width="40" height="40" viewBox="-20 -20 40 40">
+      <ellipse cx="0" cy="0" rx="8" ry="14" fill="#e89bb0" opacity="0.6"/>
+    </svg>
+    <svg class="petal-scatter p2 drift" style="--r:45deg; animation-delay: 1s;" width="36" height="36" viewBox="-18 -18 36 36">
+      <ellipse cx="0" cy="0" rx="7" ry="12" fill="#d4502f" opacity="0.5"/>
+    </svg>
+    <svg class="petal-scatter p3 drift" style="--r:-60deg; animation-delay: 2s;" width="32" height="32" viewBox="-16 -16 32 32">
+      <ellipse cx="0" cy="0" rx="6" ry="10" fill="#e8b835" opacity="0.5"/>
+    </svg>
+
+    <div class="bouquet-frame">
+      <span class="bouquet-corner tl">No. 01</span>
+      <span class="bouquet-corner tr">F.W. 26</span>
+      <span class="bouquet-corner bl">— studio —</span>
+      <span class="bouquet-corner br">hand tied</span>
+      <div class="bouquet-canvas" id="hero-bouquet"></div>
+    </div>
+    <div class="floating-tag">
+      <span class="small">A Note For You</span>
+      Dear you,
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<section class="strip">
+  <div class="strip-track">
+    <span>
+      Hand-tied bouquets
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      Written with care
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      Sent across the world
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      No flowers harmed
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      Hand-tied bouquets
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      Written with care
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      Sent across the world
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+      No flowers harmed
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+    </span>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header">
+    <div class="section-eyebrow">The Practice</div>
+    <h2 class="section-title">How a bouquet is made</h2>
+    <p class="section-sub">Three small acts of attention — that's all it takes to send something thoughtful.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">i.</div>
+      <div class="step-illus" id="step-1"></div>
+      <h3 class="step-title">Gather</h3>
+      <p class="step-body">Pick from nine flowers — roses, peonies, sunflowers, baby's breath — and choose a vessel. Add stems one by one until it feels right.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">ii.</div>
+      <div class="step-illus" id="step-2"></div>
+      <h3 class="step-title">Arrange</h3>
+      <p class="step-body">Try four styles — round, wild, linear, cascading. Then drag individual stems to compose it exactly the way you want.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">iii.</div>
+      <div class="step-illus" id="step-3"></div>
+      <h3 class="step-title">Send</h3>
+      <p class="step-body">Write a note. Seal it with a stamp. Share the link with someone — they'll open it like a card waiting on the doorstep.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">The Studio</div>
+      <h2 class="section-title">Pre-tied bouquets</h2>
+      <p class="section-sub">Arrangements that are already gathered and ready to send. Tap one to write your note.</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div class="gallery-cta">
+      <a class="btn-primary" href="bloomletter/">
+        Open the Studio
+        <span class="arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LIVE LIBRARY — most-viewed bouquets people sent ════ -->
+<section class="live-library" id="library-section">
+  <div class="section-header">
+    <div class="section-eyebrow">The Library</div>
+    <h2 class="section-title">Bouquets people have sent</h2>
+    <p class="section-sub">Every bouquet someone shares lands here — anonymous gallery, refreshed in real time.</p>
+  </div>
+  <div class="live-grid" id="live-grid"></div>
+  <div class="gallery-cta">
+    <a class="btn-primary" href="library/">
+      Open the Library
+      <span class="arr">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-ornament">
+    <span class="ln"></span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 9 L21 11 L14 13 L12 20 L10 13 L3 11 L10 9 Z"/></svg>
+    <span class="ln"></span>
+  </div>
+  <h2 class="story-quote">&ldquo;A flower doesn't have to <span class="accent">wilt</span> to be a gift. Sometimes it only needs to be <span class="accent">noticed.</span>&rdquo;</h2>
+  <div class="story-body">
+    <p>Bloomletter started as a thought: that real flowers, for all their beauty, are also expensive, fleeting, and often unavailable when you need them. Yet the impulse to send them — to say <em>I'm thinking of you, even from far away</em> — is older than any florist.</p>
+    <p>So we built a little studio, somewhere between a botanical journal and a corner flower shop. Pick the stems. Tie the bouquet. Write the note. Send it on.</p>
+  </div>
+  <div class="story-sig">— the studio</div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing">
+  <h2 class="closing-title">
+    Someone you know <br>
+    <span class="accent">needs flowers.</span>
+  </h2>
+  <p class="closing-body">Open the studio and send them a bouquet — it takes about as long as writing a postcard.</p>
+  <a class="btn-primary" href="bloomletter/">
+    Begin a Bouquet
+    <span class="arr">→</span>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-mark">Bloomletter</div>
+  <div class="footer-credit">
+    Made by <a href="mailto:bolubme@gmail.com" style="color:inherit;text-decoration:none;border-bottom:1px dashed currentColor;padding-bottom:1px">Bolu Bme</a> <span class="deco">✦</span> Sent by heart <span class="deco">✦</span> No flowers harmed
+  </div>
+  <div>
+    <a href="privacy.html" style="color:inherit;text-decoration:none;border-bottom:1px dashed currentColor;padding-bottom:1px">Privacy</a>
+    &nbsp;·&nbsp;
+    <a href="terms.html" style="color:inherit;text-decoration:none;border-bottom:1px dashed currentColor;padding-bottom:1px">Terms</a>
+    &nbsp;·&nbsp;
+    © 2026 · Bolu Bme
+  </div>
+</footer>
+
+<!-- ============ FLOWER RENDERING SCRIPT ============ -->
+<script>
+const FLOWERS = {
+  rose: { petal: '#d9523f', petalDark: '#a8341e', center: '#7a1f0e', leafColor: '#5a6b3a' },
+  peony: { petal: '#f0b8c8', petalDark: '#c47084', center: '#a35160', leafColor: '#4a5e30' },
+  tulip: { petal: '#e06a40', petalDark: '#a83b1d', center: '#702a15', leafColor: '#5a7235' },
+  daisy: { petal: '#fdf8e8', petalDark: '#d4cba4', center: '#d4a13e', leafColor: '#5a6b3a' },
+  lavender: { petal: '#a890c0', petalDark: '#6f5688', center: '#5a4070', leafColor: '#6a7548' },
+  sunflower: { petal: '#f0c54a', petalDark: '#b88a1e', center: '#5a3a18', leafColor: '#4a5e30' },
+  ranunculus: { petal: '#f29560', petalDark: '#b65a25', center: '#8a3a10', leafColor: '#5a6b3a' },
+  hydrangea: { petal: '#a0bcd4', petalDark: '#5d7d9b', center: '#6e90af', leafColor: '#4a5e30' },
+  babys_breath: { petal: '#fdf8e8', petalDark: '#d4cba4', center: '#d4cba4', leafColor: '#6a7548' }
+};
+
+function flowerSVG(type, x, y, scale=1, rot=0, idx=0) {
+  const f = FLOWERS[type];
+  const transform = `translate(${x},${y}) scale(${scale}) rotate(${rot})`;
+  let g = `<g transform="${transform}" style="transform-origin: 0 100px; --base-rot:${rot}deg;" class="sway">`;
+  g += `<path d="M0,100 Q${-2 + Math.sin(idx)*2},50 0,0" stroke="${f.leafColor}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  if (idx % 2 === 0) g += `<path d="M0,60 Q-14,55 -16,42 Q-8,48 0,55 Z" fill="${f.leafColor}" opacity="0.85"/>`;
+  else g += `<path d="M0,70 Q14,65 16,52 Q8,58 0,65 Z" fill="${f.leafColor}" opacity="0.85"/>`;
+  switch(type) {
+    case 'rose':
+      g += `<g transform="translate(0,-2)">`;
+      for (let i = 0; i < 8; i++) {
+        const a = (i * 45) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*6}" cy="${Math.sin(a)*6}" rx="9" ry="11" fill="${f.petal}" transform="rotate(${i*45} ${Math.cos(a)*6} ${Math.sin(a)*6})"/>`;
+      }
+      g += `<circle r="7" fill="${f.petalDark}"/><circle r="3" fill="${f.center}"/></g>`; break;
+    case 'peony':
+      g += `<g transform="translate(0,-2)">`;
+      for (let i = 0; i < 12; i++) {
+        const a = (i * 30) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*8}" cy="${Math.sin(a)*8}" rx="10" ry="13" fill="${f.petal}" transform="rotate(${i*30} ${Math.cos(a)*8} ${Math.sin(a)*8})" opacity="0.85"/>`;
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = (i * 60 + 30) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*4}" cy="${Math.sin(a)*4}" rx="7" ry="9" fill="${f.petalDark}" transform="rotate(${i*60} ${Math.cos(a)*4} ${Math.sin(a)*4})"/>`;
+      }
+      g += `<circle r="3" fill="${f.center}"/></g>`; break;
+    case 'tulip':
+      g += `<g transform="translate(0,-2)"><path d="M-10,5 Q-12,-12 0,-14 Q12,-12 10,5 Q5,8 0,5 Q-5,8 -10,5 Z" fill="${f.petal}"/><path d="M-6,5 Q-8,-10 0,-12 Q8,-10 6,5 Z" fill="${f.petalDark}" opacity="0.6"/></g>`; break;
+    case 'daisy':
+      g += `<g transform="translate(0,-2)">`;
+      for (let i = 0; i < 10; i++) {
+        const a = (i * 36) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*10}" cy="${Math.sin(a)*10}" rx="5" ry="10" fill="${f.petal}" transform="rotate(${i*36} ${Math.cos(a)*10} ${Math.sin(a)*10})" stroke="${f.petalDark}" stroke-width="0.5"/>`;
+      }
+      g += `<circle r="5" fill="${f.center}"/></g>`; break;
+    case 'lavender':
+      g += `<g transform="translate(0,5)">`;
+      for (let i = 0; i < 6; i++) {
+        const yy = -18 + i * 4;
+        g += `<circle cx="-3" cy="${yy}" r="2.5" fill="${f.petal}"/><circle cx="3" cy="${yy + 2}" r="2.5" fill="${f.petalDark}"/>`;
+      }
+      g += `<circle cx="0" cy="-22" r="2" fill="${f.center}"/></g>`; break;
+    case 'sunflower':
+      g += `<g transform="translate(0,-2)">`;
+      for (let i = 0; i < 14; i++) {
+        const a = (i * 25.7) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*11}" cy="${Math.sin(a)*11}" rx="5" ry="12" fill="${f.petal}" transform="rotate(${i*25.7} ${Math.cos(a)*11} ${Math.sin(a)*11})" stroke="${f.petalDark}" stroke-width="0.4"/>`;
+      }
+      g += `<circle r="7" fill="${f.center}"/></g>`; break;
+    case 'ranunculus':
+      g += `<g transform="translate(0,-2)">`;
+      for (let i = 0; i < 10; i++) {
+        const a = (i * 36) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*7}" cy="${Math.sin(a)*7}" rx="8" ry="10" fill="${f.petal}" transform="rotate(${i*36} ${Math.cos(a)*7} ${Math.sin(a)*7})" opacity="0.92"/>`;
+      }
+      for (let i = 0; i < 6; i++) {
+        const a = (i * 60) * Math.PI / 180;
+        g += `<ellipse cx="${Math.cos(a)*3}" cy="${Math.sin(a)*3}" rx="6" ry="8" fill="${f.petalDark}" transform="rotate(${i*60} ${Math.cos(a)*3} ${Math.sin(a)*3})"/>`;
+      }
+      g += `<circle r="2.5" fill="${f.center}"/></g>`; break;
+    case 'hydrangea': {
+      g += `<g transform="translate(0,-2)">`;
+      const positions = [[0,0],[-8,-4],[8,-4],[-8,4],[8,4],[0,-9],[0,9],[-12,0],[12,0]];
+      positions.forEach(([px,py]) => {
+        g += `<g transform="translate(${px},${py})">`;
+        for (let i = 0; i < 4; i++) {
+          const a = (i * 90 + 45) * Math.PI / 180;
+          g += `<ellipse cx="${Math.cos(a)*3}" cy="${Math.sin(a)*3}" rx="3.5" ry="4.5" fill="${f.petal}" transform="rotate(${i*90} ${Math.cos(a)*3} ${Math.sin(a)*3})" stroke="${f.petalDark}" stroke-width="0.3"/>`;
+        }
+        g += `<circle r="1" fill="${f.center}"/></g>`;
+      });
+      g += `</g>`; break;
+    }
+    case 'babys_breath': {
+      g += `<g transform="translate(0,-2)">`;
+      const dots = [[0,0],[-6,-3],[6,-3],[-6,3],[6,3],[0,-7],[0,7],[-10,0],[10,0],[-4,-8],[4,-8]];
+      dots.forEach(([dx,dy]) => {
+        g += `<circle cx="${dx}" cy="${dy}" r="2" fill="${f.petal}" stroke="${f.petalDark}" stroke-width="0.4"/>`;
+      });
+      g += `</g>`; break;
+    }
+  }
+  g += `</g>`;
+  return g;
+}
+
+function vaseSVG(type) {
+  switch(type) {
+    case 'jar':
+      return `<g><path d="M-45,0 L-45,-15 Q-45,-22 -38,-22 L-30,-22 L-30,-30 L30,-30 L30,-22 L38,-22 Q45,-22 45,-15 L45,0 Q45,80 25,90 L-25,90 Q-45,80 -45,0 Z" fill="rgba(180,200,210,0.25)" stroke="rgba(80,90,100,0.4)" stroke-width="1.2"/><rect x="-30" y="-30" width="60" height="6" fill="rgba(120,130,140,0.3)" stroke="rgba(80,90,100,0.5)" stroke-width="0.8"/><ellipse cx="-15" cy="20" rx="6" ry="20" fill="rgba(255,255,255,0.25)"/></g>`;
+    case 'amphora':
+      return `<g><path d="M-20,-25 L-20,-32 L20,-32 L20,-25 L18,-22 Q40,-10 42,30 Q42,70 28,85 L-28,85 Q-42,70 -42,30 Q-40,-10 -18,-22 Z" fill="rgba(220,200,170,0.5)" stroke="rgba(100,80,50,0.5)" stroke-width="1.2"/><path d="M-42,10 Q-50,30 -42,50" fill="none" stroke="rgba(100,80,50,0.5)" stroke-width="1.2"/><path d="M42,10 Q50,30 42,50" fill="none" stroke="rgba(100,80,50,0.5)" stroke-width="1.2"/></g>`;
+    case 'bottle':
+      return `<g><path d="M-12,-30 L-12,-15 Q-30,-5 -30,30 Q-30,75 -20,88 L20,88 Q30,75 30,30 Q30,-5 12,-15 L12,-30 Z" fill="rgba(80,100,80,0.4)" stroke="rgba(40,60,40,0.6)" stroke-width="1.2"/><rect x="-13" y="-32" width="26" height="6" rx="2" fill="rgba(40,60,40,0.6)"/></g>`;
+    case 'basket': {
+      let weave = '';
+      for (let y = 0; y < 80; y += 6) {
+        weave += `<path d="M${-40 + y*0.1},${y} Q0,${y+3} ${40 - y*0.1},${y}" stroke="rgba(120,80,40,0.5)" stroke-width="1.4" fill="none"/>`;
+      }
+      return `<g><path d="M-45,0 L-32,85 L32,85 L45,0 Z" fill="rgba(180,140,90,0.4)" stroke="rgba(80,50,20,0.6)" stroke-width="1.2"/>${weave}<path d="M-50,-2 Q0,-32 50,-2" fill="none" stroke="rgba(80,50,20,0.6)" stroke-width="2.5"/></g>`;
+    }
+  }
+  return '';
+}
+
+function wrapSVG(wrap) {
+  switch(wrap) {
+    case 'Twine':       return `<g><path d="M-30,-15 Q0,-10 30,-15 L32,5 Q0,8 -32,5 Z" fill="none" stroke="#8b6f3f" stroke-width="1.2" stroke-dasharray="3,2"/></g>`;
+    case 'Kraft Paper': return `<g><path d="M-55,-20 L-40,10 L40,10 L55,-20 L48,-22 L0,-15 L-48,-22 Z" fill="rgba(180,140,90,0.6)" stroke="rgba(100,70,30,0.6)" stroke-width="0.8"/></g>`;
+    case 'Lace Ribbon': return `<g><path d="M-35,-10 Q-40,-15 -50,-5 Q-45,5 -35,5 L35,5 Q45,5 50,-5 Q40,-15 35,-10 Z" fill="rgba(220,200,210,0.7)" stroke="rgba(160,100,120,0.4)" stroke-width="0.6"/></g>`;
+    default: return '';
+  }
+}
+
+function computePositions(flowerList, style) {
+  const n = flowerList.length;
+  const positions = [];
+  if (style === 'Round') {
+    const rings = [
+      { count: 1, r: 0, yOffset: 0 },
+      { count: Math.min(5, n-1), r: 25, yOffset: 0 },
+      { count: Math.min(7, n-6), r: 45, yOffset: 5 },
+      { count: Math.max(0, n-13), r: 60, yOffset: 12 }
+    ];
+    let idx = 0;
+    rings.forEach(ring => {
+      for (let i = 0; i < ring.count && idx < n; i++) {
+        if (ring.r === 0) positions.push({ x: 0, y: ring.yOffset, rot: 0, scale: 1 });
+        else {
+          const a = (i / ring.count) * Math.PI * 2 + (ring.r === 25 ? 0 : Math.PI / ring.count);
+          positions.push({ x: Math.cos(a) * ring.r, y: Math.sin(a) * ring.r * 0.35 + ring.yOffset, rot: Math.cos(a) * 8, scale: ring.r === 0 ? 1.05 : 0.92 });
+        }
+        idx++;
+      }
+    });
+  } else if (style === 'Wild') {
+    const seed = n * 7;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + Math.sin(seed + i) * 0.5;
+      const r = 25 + (i % 3) * 18 + Math.sin(i * 1.7) * 8;
+      positions.push({ x: Math.cos(a) * r + Math.sin(i * 2.3) * 6, y: Math.sin(a) * r * 0.4 - Math.abs(Math.sin(i * 0.9)) * 15, rot: Math.sin(i * 1.3) * 18, scale: 0.85 + Math.sin(i * 0.7) * 0.15 });
+    }
+  } else if (style === 'Linear') {
+    for (let i = 0; i < n; i++) {
+      const col = i % 3, row = Math.floor(i / 3);
+      positions.push({ x: (col - 1) * 22 + (row % 2) * 8, y: -row * 14, rot: (col - 1) * 5, scale: 0.95 - row * 0.05 });
+    }
+  } else if (style === 'Cascading') {
+    for (let i = 0; i < n; i++) {
+      const a = Math.PI + (i / n) * Math.PI;
+      const r = 30 + (i % 4) * 12;
+      positions.push({ x: Math.cos(a) * r, y: Math.abs(Math.sin(a)) * r * 0.4 + (i > n/2 ? 15 : 0), rot: Math.cos(a) * 20, scale: 0.9 + (i % 3) * 0.05 });
+    }
+  }
+  return positions;
+}
+
+function composeBouquet(vaseType, flowers, style, wrap) {
+  const flowerList = [];
+  Object.entries(flowers).forEach(([t, c]) => { for (let i = 0; i < c; i++) flowerList.push(t); });
+  const sortOrder = ['hydrangea','peony','sunflower','rose','ranunculus','daisy','tulip','lavender','babys_breath'];
+  const shuffled = [...flowerList].sort((a,b)=> sortOrder.indexOf(a) - sortOrder.indexOf(b));
+  const n = shuffled.length;
+  const positions = computePositions(shuffled, style);
+  let svg = `<svg viewBox="-150 -200 300 400" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">`;
+  svg += `<defs><filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dx="0" dy="4"/><feComponentTransfer><feFuncA type="linear" slope="0.3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  svg += `<g transform="translate(0, 90)" filter="url(#soft-shadow)">${vaseSVG(vaseType)}</g>`;
+  if (n > 0) {
+    const indexed = positions.map((p, i) => ({...p, i, type: shuffled[i]}));
+    indexed.sort((a, b) => (b.y + Math.abs(b.x)*0.3) - (a.y + Math.abs(a.x)*0.3));
+    indexed.forEach((p) => { svg += flowerSVG(p.type, p.x, -30 + p.y, p.scale, p.rot, p.i); });
+    if (wrap !== 'Bare') svg += `<g transform="translate(0, 60)">${wrapSVG(wrap)}</g>`;
+  }
+  svg += `</svg>`;
+  return svg;
+}
+
+// ============ POPULATE PAGE ============
+document.getElementById('hero-bouquet').innerHTML = composeBouquet(
+  'amphora',
+  { peony: 3, rose: 2, ranunculus: 2, daisy: 2, babys_breath: 3 },
+  'Round', 'Twine'
+);
+
+document.getElementById('step-1').innerHTML = `<svg viewBox="-60 -60 120 120" style="width:100%; height:100%;">${flowerSVG('peony', 0, -10, 1.4, -8, 0)}${flowerSVG('rose', -25, 5, 1.1, 5, 1)}${flowerSVG('babys_breath', 22, 0, 1.0, 8, 2)}</svg>`;
+document.getElementById('step-2').innerHTML = `<svg viewBox="-60 -60 120 120" style="width:100%; height:100%;">${flowerSVG('sunflower', -15, -15, 1.0, -12, 0)}${flowerSVG('daisy', 18, -5, 0.9, 10, 1)}${flowerSVG('lavender', 0, 10, 0.95, 0, 2)}</svg>`;
+document.getElementById('step-3').innerHTML = `
+  <svg viewBox="-60 -60 120 120" style="width:100%; height:100%;">
+    <rect x="-40" y="-30" width="80" height="55" fill="#fcf8ef" stroke="rgba(42,37,32,0.4)" stroke-width="1" rx="2"/>
+    <path d="M-40,-30 L0,5 L40,-30" fill="none" stroke="rgba(42,37,32,0.4)" stroke-width="1"/>
+    <circle cx="20" cy="-22" r="6" fill="#a04a2a" opacity="0.8"/>
+    <text x="20" y="-19" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="8" fill="#fcf8ef">✦</text>
+    <text x="-30" y="15" font-family="Fraunces" font-style="italic" font-size="9" fill="rgba(42,37,32,0.6)">Dear you,</text>
+    <line x1="-30" y1="20" x2="25" y2="20" stroke="rgba(42,37,32,0.3)" stroke-width="0.5"/>
+  </svg>
+`;
+
+// A curated subset of the studio's 39 pre-tied bouquets — shown on the
+// landing as real images. Click → studio opens straight to that preset.
+const PRESETS = [
+  { id: 'b09', title: 'Sunday Morning',  desc: 'Hand-tied · Studio',   file: 'bloomletter/pre-tied/0b89f616f082cde792a692b865f53b43.png' },
+  { id: 'b10', title: 'Old Letter',      desc: 'Painterly · Soft',     file: 'bloomletter/pre-tied/0d8955ce9ce88e73cc2610f751411e48.png' },
+  { id: 'b14', title: 'Linen Press',     desc: 'Hand-tied · Classic',  file: 'bloomletter/pre-tied/2efbc75437d2ae1a322403eb3a82d565.png' },
+  { id: 'b16', title: 'Garden Party',    desc: 'Cheerful · Bright',    file: 'bloomletter/pre-tied/3503c31e5de62c977a255e54e7f17083.png' },
+  { id: 'b20', title: 'Twilight Garden', desc: 'Quiet · Dusky',        file: 'bloomletter/pre-tied/4ece379b69f7783e1bd0182fe651f1a1.png' },
+  { id: 'b25', title: 'Honey Light',     desc: 'Garden · Golden',      file: 'bloomletter/pre-tied/8b0b24def686c80797927729693319e5.png' },
+  { id: 'b28', title: 'Spring Errand',   desc: 'Garden · Joyful',      file: 'bloomletter/pre-tied/ad70d4dbe62dbef0328215d4f8896ca8.png' },
+  { id: 'b35', title: 'Maison Florale',  desc: 'Refined · Classic',    file: 'bloomletter/pre-tied/tibbixel-dot-com-35061-tpng.png' },
+];
+
+const galleryGrid = document.getElementById('gallery-grid');
+galleryGrid.innerHTML = PRESETS.map((p, i) => `
+  <a class="gallery-card reveal d${(i % 5) + 1}" href="bloomletter/?preset=${p.id}">
+    <div class="preview"><img src="${p.file}" alt="${p.title}" loading="lazy"></div>
+    <div class="label">${p.title}</div>
+    <div class="meta">${p.desc}</div>
+  </a>
+`).join('');
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ──────────────────────────────────────────────────────────────────
+// Live Library — fetch the top bouquets from Supabase + render them
+// ──────────────────────────────────────────────────────────────────
+const LIB_SUPABASE_URL  = 'https://kpwilsfretmmcvsepobm.supabase.co';
+const LIB_SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtwd2lsc2ZyZXRtbWN2c2Vwb2JtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA1ODg1MDUsImV4cCI6MjA5NjE2NDUwNX0.3ktYr8JvanCYcc69qQzEoMGC0MDOuj_eCGHiVaPjZu8';
+
+function escHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function liveDed(b) {
+  const from = (b.signed_by || '').trim();
+  const to   = (b.made_for  || '').trim();
+  if (from && to) return `<em>${escHtml(from)}</em> for <em>${escHtml(to)}</em>`;
+  if (from)       return `Made by <em>${escHtml(from)}</em>`;
+  if (to)         return `For <em>${escHtml(to)}</em>`;
+  return `<span class="anon">Anonymous</span>`;
+}
+
+async function loadLiveLibrary() {
+  const grid = document.getElementById('live-grid');
+  if (!grid) return;
+  grid.innerHTML = `<div class="live-loading">Loading the Library…</div>`;
+  try {
+    const url = `${LIB_SUPABASE_URL}/rest/v1/bouquets?is_public=eq.true&select=id,payload,signed_by,made_for,style&order=view_count.desc,created_at.desc&limit=8`;
+    const res = await fetch(url, {
+      headers: { 'apikey': LIB_SUPABASE_ANON, 'Authorization': `Bearer ${LIB_SUPABASE_ANON}` },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const rows = await res.json();
+    if (!rows.length) {
+      grid.innerHTML = `
+        <div class="live-empty">
+          <div class="icn">❀</div>
+          <div>Be the first to share a bouquet — yours will show up here.</div>
+        </div>`;
+      return;
+    }
+    grid.innerHTML = rows.map(b => `
+      <a class="live-card" href="library/#${b.id}">
+        <div class="live-frame">
+          <span class="skl"></span>
+          <iframe loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin"
+                  src="bloomletter/?embed#bouquet=${b.payload}"
+                  onload="this.previousElementSibling.style.display='none'"></iframe>
+        </div>
+        <p class="live-ded">${liveDed(b)}</p>
+      </a>`).join('');
+  } catch (e) {
+    console.warn('Live library load failed', e);
+    grid.innerHTML = `<div class="live-empty"><div>Couldn't load the Library right now.</div></div>`;
+  }
+}
+loadLiveLibrary();
+</script>
+
+</body>
+</html>
